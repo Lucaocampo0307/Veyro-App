@@ -1,0 +1,68 @@
+{
+  "name": "veyro-app",
+  "productName": "Veyro",
+  "version": "1.0.0",
+  "description": "Veyro - registra los movimientos, el inventario, los proveedores y los deudores de tu negocio.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "package": "electron-packager . mi-app --platform=win32 --arch=x64 --out=out --overwrite"
+  },
+  "keywords": [],
+  "author": "Veyro",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron/packager": "^20.3.0",
+    "electron": "^44.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.veyro.app",
+    "productName": "Veyro",
+    "copyright": "Copyright © 2026 Veyro",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "negocio.js",
+      "index.html",
+      "index.js",
+      "index-specific-style.css",
+      "index-extra-style.css",
+      "style.css",
+      "pages/**/*",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Veyro-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Veyro",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}

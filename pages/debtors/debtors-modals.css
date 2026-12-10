@@ -1,0 +1,486 @@
+/* ==========================================================
+   DEBTORS - Modales, menú, aviso y detalles
+   Usa las variables de colores de style.css
+   ========================================================== */
+
+/* -------------------------- MODAL BASE -------------------------- */
+/* "margin: auto" es necesario: el reset global (* { margin: 0 }) lo borra y el modal quedaría arriba a la izquierda. */
+.modal {
+    width: min(520px, 92vw);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: none;
+    border-radius: 16px;
+    background-color: var(--color-surface);
+    box-shadow: 0 20px 50px rgba(16, 29, 53, 0.3);
+    color: var(--color-text);
+}
+
+.modal--small {
+    width: min(420px, 92vw);
+}
+
+/* Fondo oscuro detrás del modal */
+.modal::backdrop {
+    background-color: var(--color-overlay);
+}
+
+.modal [hidden] {
+    display: none;
+}
+
+.modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+}
+
+.modal__title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.modal__text {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.modal__error {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: var(--color-danger-soft);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-danger);
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* -------------------------- CAMPOS DEL FORMULARIO -------------------------- */
+.modal__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field--full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+.field__hint {
+    font-size: 13px;
+    color: var(--color-warning);
+}
+
+/* user-select: text permite escribir y seleccionar texto en los campos */
+.modal input,
+.modal select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    font-family: montserrat;
+    font-size: 15px;
+    color: var(--color-text);
+    user-select: text;
+}
+
+.modal input:focus,
+.modal select:focus {
+    outline: none;
+    border-color: var(--color-focus);
+}
+
+/* -------------------------- BOTONES DEL MODAL -------------------------- */
+.modal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    font-family: montserrat;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-button:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.modal-button--primary {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+}
+
+.modal-button--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    color: var(--color-text-inverse);
+}
+
+.modal-button--danger {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger);
+    color: var(--color-text-inverse);
+}
+
+.modal-button--danger:hover {
+    background-color: var(--color-expense);
+    color: var(--color-text-inverse);
+}
+
+/* -------------------------- BOTÓN DE ÍCONO (borrar categoría) -------------------------- */
+.icon-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.icon-button:hover {
+    background-color: var(--color-border);
+}
+
+.icon-button .material-symbols-outlined {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* -------------------------- MENÚ DE TRES PUNTOS -------------------------- */
+/* "position: fixed" lo coloca sobre la pantalla. JavaScript le da la posición (top y left). */
+.row-menu {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 190px;
+    padding: 6px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    box-shadow: 0 8px 24px rgba(16, 29, 53, 0.2);
+}
+
+.row-menu[hidden] {
+    display: none;
+}
+
+.row-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    font-family: montserrat;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.row-menu__item:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+}
+
+.row-menu__item .material-symbols-outlined {
+    margin: 0;
+    font-size: 20px;
+    color: inherit;
+}
+
+.row-menu__item--danger,
+.row-menu__item--danger:hover {
+    color: var(--color-danger);
+}
+
+.row-menu__item--danger:hover {
+    background-color: var(--color-danger-soft);
+}
+
+/* -------------------------- AVISO FLOTANTE -------------------------- */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 100;
+    max-width: 90vw;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background-color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-inverse);
+    transform: translateX(-50%);
+    box-shadow: 0 8px 24px rgba(16, 29, 53, 0.3);
+}
+
+.toast[hidden] {
+    display: none;
+}
+/* -------------------------- INTERRUPTOR SALE / VARIOUS -------------------------- */
+/* Los botones de radio se esconden. Las etiquetas hacen de botones. */
+.segmented {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background-color: var(--color-surface-secondary);
+}
+
+.segmented input[type="radio"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+}
+
+.segmented label {
+    flex: 1;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.segmented label:hover {
+    color: var(--color-text);
+}
+
+.segmented input[type="radio"]:checked + label {
+    background-color: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-border-strong);
+    color: var(--color-text);
+}
+
+.segmented input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--color-focus);
+}
+
+
+/* -------------------------- DETALLES DE LA PÁGINA -------------------------- */
+/* Mensajes cuando no hay datos */
+.debtors-empty {
+    padding: 40px 16px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--color-text-muted);
+}
+
+.upcoming-empty {
+    padding: 20px;
+    font-size: 14px;
+    text-align: center;
+    list-style: none;
+    color: var(--color-text-muted);
+}
+
+/* Columnas: más ancho para los dos botones de acción (Collect y tres puntos) */
+.debtors-table .col-debtor   { width: 20%; }
+.debtors-table .col-type     { width: 13%; }
+.debtors-table .col-original { width: 13%; }
+.debtors-table .col-balance  { width: 21%; }
+.debtors-table .col-due      { width: 17%; }
+.debtors-table .col-action   { width: 16%; }
+
+.debtor-row__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+/* Deudas cobradas por completo */
+.debtor-row--collected .debtor-type {
+    --type-color: var(--color-success);
+    background-color: var(--color-success-soft);
+}
+
+.debtor-row--collected .balance__fill {
+    background-color: var(--color-success);
+}
+
+/* Barra de "Debt status" cuando no hay deuda */
+.debt-bar--empty {
+    border-radius: 999px;
+    background-color: var(--color-surface-secondary);
+}
+
+/* -------------------------- MODAL VIEW -------------------------- */
+.view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+}
+
+.detail-list dt {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.detail-list dd {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--color-text);
+}
+
+.modal__actions--split {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal__buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-button[hidden] {
+    display: none;
+}
+
+/* -------------------------- MODAL CALENDAR -------------------------- */
+.calendar-scroll {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.calendar-month + .calendar-month {
+    margin-top: 16px;
+}
+
+.calendar-month__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.calendar-month__title span {
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-text);
+}
+
+/* -------------------------- COBROS -------------------------- */
+.field__hint--muted {
+    color: var(--color-text-secondary);
+}
+
+.view-section-title {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.collection-list {
+    max-height: 200px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.collection-list__empty {
+    padding: 12px 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.collection-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.collection-item:last-child {
+    border-bottom: none;
+}
+
+.collection-item__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.collection-item__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.collection-item__subtitle {
+    margin-top: 1px;
+    font-size: 12.5px;
+    color: var(--color-text-muted);
+}
+
+.collection-item__amount {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-success);
+}

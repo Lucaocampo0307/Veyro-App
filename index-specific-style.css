@@ -1,0 +1,950 @@
+@import url("style.css");
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  user-select: none;
+}
+body,
+html {
+  height: 100%;
+}
+body {
+  /* display: flex; */
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+}
+main {
+  background-color: color-mix(
+    in srgb,
+    var(--color-border-strong) 100%,
+    #fff 50%
+  );
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+/*! -------------------------- HEADER STYLE -------------------------- */
+/* Container style */
+.header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  max-height: 120px;
+  background-color: var(--color-text-inverse);
+  box-shadow: 0px 0px 4px 1px var(--color-overlay);
+}
+
+.header__left {
+  padding: 16px 24px;
+}
+.header__right {
+  /* background-color: red; */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 12px 28px;
+}
+.header__right > * {
+  margin: 8px;
+}
+/* -------------------------- CURRENT MONTH ELECTION SECTION -------------------------- */
+/* btn for choose month */
+.date-nav__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  border: none;
+  background: transparent;
+  color: #5b6478;
+  cursor: pointer;
+}
+/* Btns containers  */
+.header__right .header__right__actual-date {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  height: 40px;
+  /* margin: 0; */
+  border: 2px solid var(--color-border-strong);
+  border-radius: 12px;
+  background-color: #fff;
+  overflow: hidden;
+}
+/* btns */
+.header__right__actual-date .date-nav__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+/* btn for choose month when mouse get over */
+.header__right__actual-date .date-nav__btn:hover {
+  background-color: #f3f5fa;
+}
+/* container that has calendar symbol and month text */
+.header__right__actual-date .date-nav__current {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0;
+  padding: 0 4px;
+  border-left: 1px solid #d6dbe6;
+  border-right: 1px solid #d6dbe6;
+  color: #1f2433;
+}
+
+.header__right__actual-date .date-nav__current .material-symbols-outlined {
+  font-size: 24px;
+  font-variation-settings: "wght" 400;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+/* text inside of container that indicates current month */
+.header__right__actual-date .date-nav__label {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+/* -------------------------- NEW MOVEMENT BTN -------------------------- */
+.header__right__new-movement {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-weight: 500;
+  font-family: montserrat;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  /* gap: 12px; */
+  cursor: pointer;
+  box-shadow: inset 0px 0px 4px 1px var(--color-overlay);
+  transition: all 0.2s;
+}
+.header__right__new-movement:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: none;
+}
+/*! -------------------------- MAIN SECTION STYLE -------------------------- */
+/* defining grid styles */
+.dashboard {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+}
+.dashboard > * {
+  min-height: 0;
+  min-width: 0;
+}
+.kpi--card--style--default {
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 20px;
+  border: 2px solid var(--color-border-strong);
+}
+.kpi--card--style--default span {
+  color: var(--color-success);
+  font-variation-settings: "wght" 300;
+  background-color: color-mix(in srgb, var(--color-income) 30%, #fff 99%);
+  border-radius: 5px;
+  padding: 4px;
+  margin-left: 130px;
+}
+.kpi--card--title {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+/* --- INCOME RESUME SECTION STYLING --- */
+.income-section {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+.up {
+  display: flex;
+  justify-content: space-between;
+  /* background-color: #f00; */
+  align-items: center;
+}
+.mid {
+  display: flex;
+}
+.down {
+  display: flex;
+  /* margin-left: 8px; */
+  /* margin-bottom: 12px; */
+  font-weight: 500;
+  align-items: center;
+}
+.down > span {
+  margin-right: 8px;
+  /*color: var(--color-success);
+    background-color: color-mix(in srgb, var(--color-income) 30%, #fff 99%);
+    padding: 4px;*/
+  border-radius: 50px;
+  margin-left: 0;
+}
+.previous-month {
+  color: var(--color-text-secondary);
+}
+.expenses-kpi-section {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+}
+.expenses-kpi-section span {
+  color: var(--color-expense);
+  background-color: color-mix(in srgb, var(--color-expense) 30%, #fff 99%);
+}
+.balance-section {
+  grid-column: 5 / span 2;
+  grid-row: 1;
+}
+.balance-section span {
+  color: var(--color-balance);
+  background-color: color-mix(in srgb, var(--color-balance) 30%, #fff 99%);
+}
+.pending-section {
+  grid-column: 7 / span 2;
+  grid-row: 1;
+}
+.pending-section span {
+  color: var(--color-text-secondary);
+  background-color: color-mix(in srgb, var(--color-text-muted) 30%, #fff 100%);
+}
+.pending-section .mid {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  /* gap: 64px; */
+  align-items: flex-end;
+  height: 100%;
+}
+.mid div h4 {
+  color: var(--color-text-secondary);
+}
+.mid div p {
+  font-weight: 700;
+  font-size: 24px;
+  margin-top: 4px;
+}
+.mid .right {
+  border-left: 1px solid var(--color-text-muted);
+  padding-left: 16px;
+}
+.mid .left {
+  padding-right: 16px;
+}
+
+/* ============================================
+PASO 1: LA CELDA (la sección del grid)
+Es el espacio que reserva el grid para la tarjeta.
+   ============================================ */
+.income-section,
+.excome-section,
+.balance-section,
+.pending-section {
+  /* Convierte la celda en una caja flexible.
+       Así la tarjeta de adentro puede crecer. */
+  display: flex;
+
+  /* Estira la celda a todo el ancho que le da el grid.
+       Sin esto, la celda puede quedar chica. */
+  justify-self: stretch;
+
+  /* Quita cualquier ancho fijo que tenga la celda. */
+  width: auto;
+  max-width: none;
+
+  /* Permite que la celda se achique si falta espacio.
+       Sin esto, el grid se rompe en pantallas chicas. */
+  min-width: 0;
+}
+
+/* ============================================
+PASO 2: LA TARJETA (la caja blanca)
+Es el diseño visible que está dentro de la celda.
+   ============================================ */
+.kpi--card--style--default {
+  /* Ocupa todo el ancho de la celda. */
+  width: 100%;
+
+  /* Quita cualquier límite de ancho. */
+  max-width: none;
+
+  /* Hace que la tarjeta crezca y llene la celda. */
+  flex: 1;
+
+  /* Cuenta el padding y el borde dentro del ancho.
+       Así la tarjeta no se pasa de la celda. */
+  box-sizing: border-box;
+}
+.chart-card {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+}
+/* ===== TARJETA ===== */
+.chart-card {
+  display: flex; /* Apila cabecera y cuerpo con flexbox */
+  flex-direction: column; /* Pone cabecera arriba y cuerpo abajo */
+  height: 100%; /* Ocupa toda la altura de la celda del grid */
+  min-height: 0; /* Permite que la tarjeta se achique */
+  background-color: var(--color-surface); /* Fondo blanco */
+  border: 1px solid var(--color-border); /* Borde gris claro */
+  border-radius: 16px; /* Esquinas redondeadas */
+  overflow: hidden; /* Corta lo que se salga de las esquinas */
+}
+
+/* ===== CABECERA ===== */
+.chart-card__header {
+  display: flex; /* Pone título y leyenda en fila */
+  justify-content: space-between; /* Título a la izquierda, leyenda a la derecha */
+  align-items: center; /* Centra ambos en vertical */
+  padding: 16px 20px; /* Espacio interno */
+  border-bottom: 1px solid var(--color-border); /* Línea gris debajo */
+}
+
+.chart-card__titles {
+  display: flex; /* Pone título y subtítulo en fila */
+  align-items: baseline; /* Alinea los textos por su base */
+  gap: 8px; /* Separa título y subtítulo */
+}
+
+.chart-card__title {
+  font-size: 16px; /* Tamaño del título */
+  font-weight: 700; /* Letra en negrita */
+  color: var(--color-text); /* Color oscuro */
+}
+
+.chart-card__subtitle {
+  font-size: 13px; /* Tamaño del subtítulo */
+  color: var(--color-text-muted); /* Color gris */
+}
+
+/* ===== LEYENDA ===== */
+.chart-legend {
+  display: flex; /* Pone los elementos en fila */
+  gap: 16px; /* Separa ingresos y egresos */
+  list-style: none; /* Quita los puntos de la lista */
+}
+
+.chart-legend__item {
+  display: flex; /* Pone cuadradito y texto en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 6px; /* Separa cuadradito y texto */
+  font-size: 13px; /* Tamaño del texto */
+  color: var(--color-text-secondary); /* Color gris oscuro */
+}
+
+.chart-legend__dot {
+  width: 12px; /* Ancho del cuadradito */
+  height: 12px; /* Alto del cuadradito */
+  border-radius: 4px; /* Esquinas redondeadas */
+}
+
+.chart-legend__dot--income {
+  background-color: var(--color-income); /* Verde */
+}
+
+.chart-legend__dot--expense {
+  background-color: var(--color-expense); /* Rojo */
+}
+
+/* ===== CUERPO ===== */
+.chart-card__body {
+  display: flex; /* Pone eje Y y barras en fila */
+  flex: 1; /* Ocupa todo el espacio libre de la tarjeta */
+  min-height: 0; /* Permite que el cuerpo se achique */
+  padding: 28px 20px 12px; /* Espacio interno: arriba, lados, abajo */
+}
+
+/* ===== EJE Y (números de la izquierda) ===== */
+.chart-y {
+  display: flex; /* Apila los números */
+  flex-direction: column; /* Un número debajo del otro */
+  justify-content: space-between; /* Reparte los números en toda la altura */
+  width: 52px; /* Ancho fijo de la columna */
+  padding-bottom: 28px; /* Deja el espacio de los nombres de mes */
+  font-size: 12px; /* Tamaño de los números */
+  color: var(--color-text-muted); /* Color gris claro */
+}
+
+.chart-y span {
+  line-height: 0; /* Centra cada número sobre su línea */
+}
+
+/* ===== ZONA DE BARRAS ===== */
+.chart-plot {
+  position: relative; /* Permite colocar las líneas encima con absolute */
+  flex: 1; /* Ocupa todo el ancho restante */
+  min-width: 0; /* Permite que la zona se achique */
+}
+
+/* ===== LÍNEAS DE FONDO ===== */
+.chart-lines {
+  position: absolute; /* Las saca del flujo normal */
+  top: 0; /* Pegadas arriba */
+  left: 0; /* Pegadas a la izquierda */
+  right: 0; /* Pegadas a la derecha */
+  bottom: 28px; /* Dejan libre el espacio de los meses */
+  display: flex; /* Apila las líneas */
+  flex-direction: column; /* Una línea debajo de otra */
+  justify-content: space-between; /* Reparte las líneas en toda la altura */
+}
+
+.chart-line {
+  height: 1px; /* Línea fina */
+  background-color: var(--color-chart-grid); /* Gris muy claro */
+}
+
+/* ===== GRUPOS (uno por mes) ===== */
+.chart-groups {
+  position: relative; /* Se dibuja encima de las líneas */
+  display: flex; /* Pone los meses en fila */
+  height: 100%; /* Ocupa toda la altura de la zona */
+  gap: 8px; /* Separa los meses */
+}
+
+.chart-group {
+  display: flex; /* Apila barras y nombre del mes */
+  flex-direction: column; /* Barras arriba, nombre abajo */
+  flex: 1; /* Todos los meses miden lo mismo */
+  border-radius: 12px; /* Esquinas redondeadas (sirve para el mes activo) */
+}
+
+.chart-group--active {
+  background-color: var(
+    --color-accent-soft
+  ); /* Fondo azul claro del mes actual */
+}
+
+/* ===== BARRAS ===== */
+.chart-bars {
+  display: flex; /* Pone las dos barras en fila */
+  flex: 1; /* Ocupa todo el espacio sobre el nombre del mes */
+  align-items: flex-end; /* Pega las barras abajo. Así crecen hacia arriba */
+  justify-content: center; /* Centra las dos barras */
+  gap: 6px; /* Separa barra verde y barra roja */
+}
+
+.chart-bar {
+  position: relative; /* Permite colocar el número encima de la barra */
+  width: 28px; /* Ancho de cada barra */
+  border-radius: 4px 4px 0 0; /* Redondea solo las esquinas de arriba */
+}
+
+.chart-bar--income {
+  background-color: var(--color-income); /* Verde */
+}
+
+.chart-bar--expense {
+  background-color: var(--color-expense); /* Rojo */
+}
+
+/* ===== NÚMERO SOBRE LA BARRA ===== */
+.chart-bar__value {
+  position: absolute; /* Lo saca de la barra */
+  bottom: 100%; /* Lo pega justo encima de la barra */
+  left: 50%; /* Lo mueve al centro */
+  transform: translateX(-50%); /* Lo centra de verdad */
+  margin-bottom: 4px; /* Separa el número de la barra */
+  font-size: 11px; /* Tamaño del número */
+  font-weight: 700; /* Negrita */
+  white-space: nowrap; /* Evita que el número se parta en dos líneas */
+}
+
+.chart-bar__value--income {
+  color: var(--color-income); /* Número verde */
+}
+
+.chart-bar__value--expense {
+  color: var(--color-expense); /* Número rojo */
+}
+
+/* ===== NOMBRE DEL MES ===== */
+.chart-group__label {
+  height: 28px; /* Misma altura que el espacio reservado arriba */
+  display: flex; /* Permite centrar el texto */
+  align-items: center; /* Centra en vertical */
+  justify-content: center; /* Centra en horizontal */
+  font-size: 12px; /* Tamaño del texto */
+  font-weight: 600; /* Negrita media */
+  color: var(--color-text-secondary); /* Color gris */
+}
+
+.chart-group--active .chart-group__label {
+  color: var(--color-text); /* Mes actual en color oscuro */
+  font-weight: 800; /* Mes actual en negrita fuerte */
+}
+.expenses-section {
+  grid-column: 6 / span 3;
+  grid-row: 2;
+}
+.last-movements-section {
+  grid-column: 1 / span 5;
+  grid-row: 3;
+}
+.pending-section-detailed {
+  grid-column: 6 / span 3;
+  grid-row: 3;
+}
+/* ==========================================================
+   PARTE 1: PIEZAS COMPARTIDAS
+   Las usan los tres paneles.
+   ========================================================== */
+
+/* ----- PANEL: la tarjeta blanca ----- */
+.panel {
+  display: flex; /* Apila cabecera y cuerpo */
+  flex-direction: column; /* Cabecera arriba, cuerpo abajo */
+  min-width: 0; /* Permite achicar el ancho dentro del grid */
+  min-height: 0; /* Permite achicar el alto dentro del grid */
+  background-color: var(--color-surface); /* Fondo blanco */
+  border: 1px solid var(--color-border); /* Borde gris claro */
+  border-radius: 16px; /* Esquinas redondeadas */
+  overflow: hidden;  /*Corta lo que se salga de las esquinas */
+}
+
+/* ----- CABECERA DEL PANEL ----- */
+.panel__header {
+  display: flex; /* Pone los elementos en fila */
+  flex: 0 0 auto; /* La cabecera nunca se achica */
+  align-items: center; /* Centra en vertical */
+  justify-content: space-between; /* Uno a la izquierda, otro a la derecha */
+  padding: 16px 20px; /* Espacio interno */
+  border-bottom: 1px solid var(--color-border); /* Línea gris debajo */
+}
+
+.panel__titles {
+  display: flex; /* Pone título y subtítulo en fila */
+  align-items: baseline; /* Alinea los textos por su base */
+  gap: 8px; /* Separa título y subtítulo */
+}
+
+.panel__title {
+  font-size: 16px; /* Tamaño del título */
+  font-weight: 700; /* Negrita */
+  color: var(--color-text); /* Color de texto principal */
+}
+
+.panel__subtitle {
+  font-size: 13px; /* Tamaño del subtítulo */
+  color: var(--color-text-muted); /* Gris claro */
+}
+
+/* ----- CUERPO DEL PANEL ----- */
+.panel__body {
+  flex: 1; /* Ocupa todo el espacio que sobra */
+  min-height: 0; /* Permite achicarse para no crear scroll en la página */
+  overflow-y: auto; /* Si falta espacio, el scroll aparece solo aquí */
+}
+
+/* ----- BOTÓN TIPO LINK ("Ver todos", "Ver", "Cargar") ----- */
+.link-button {
+  display: inline-flex; /* Pone texto e icono en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 2px; /* Separa texto e icono */
+  padding: 0; /* Quita el relleno del botón */
+  border: none; /* Quita el borde del botón */
+  background: transparent; /* Quita el fondo del botón */
+  font-family: inherit; /* Usa la misma letra de la página */
+  font-size: 14px; /* Tamaño del texto */
+  font-weight: 600; /* Negrita media */
+  color: var(--color-text-link); /* Azul de link */
+  cursor: pointer; /* Muestra la manito al pasar el mouse */
+}
+
+.link-button:hover {
+  color: var(--color-accent-hover); /* Azul más oscuro al pasar el mouse */
+}
+
+.link-button .material-symbols-outlined {
+  font-size: 20px; /* Tamaño del icono */
+}
+
+/* ----- ETIQUETA DE CONTADOR ("4 pendientes") ----- */
+.badge {
+  display: inline-flex; /* Pone puntito y texto en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 6px; /* Separa puntito y texto */
+  padding: 4px 12px; /* Espacio interno */
+  border-radius: 999px; /* Forma de píldora */
+  background-color: var(--color-warning-soft); /* Fondo amarillo claro */
+  font-size: 12px; /* Tamaño del texto */
+  font-weight: 700; /* Negrita */
+  color: var(--color-text); /* Texto oscuro */
+}
+
+.badge__dot {
+  width: 7px; /* Ancho del puntito */
+  height: 7px; /* Alto del puntito */
+  border-radius: 50%; /* Lo hace redondo */
+  background-color: var(--color-warning); /* Amarillo fuerte */
+}
+
+/* ==========================================================
+   PARTE 2: PANEL "EN QUÉ SE VA LA PLATA"
+   ========================================================== */
+
+/* ----- CUERPO: dona y leyenda lado a lado ----- */
+.expenses__body {
+  display: flex; /* Pone dona y leyenda en fila */
+  align-items: center; /* Centra en vertical */
+  justify-content: center; /* Centra en horizontal */
+  gap: 32px; /* Separa dona y leyenda */
+  padding: 20px 28px; /* Espacio interno */
+
+}
+
+/* ----- DONA ----- */
+.donut {
+  /* Dónde termina cada color, en porcentaje. JS cambia estos valores. */
+  --stop-1: 48%; /* Fin del color 1 */
+  --stop-2: 70%; /* Fin del color 2 */
+  --stop-3: 82%; /* Fin del color 3 */
+  --stop-4: 90%; /* Fin del color 4. El color 5 llega al 100% */
+
+  position: relative; /* Permite poner el centro encima */
+  flex-shrink: 0; /* La dona nunca se achica */
+  width: 140px; /* Ancho de la dona */
+  height: 140px; /* Alto de la dona */
+  border-radius: 50%; /* La hace un círculo */
+
+  /* Dibuja los 5 colores en círculo, uno después del otro */
+  background: conic-gradient(
+    var(--color-chart-1) 0 var(--stop-1),
+    var(--color-chart-2) var(--stop-1) var(--stop-2),
+    var(--color-chart-3) var(--stop-2) var(--stop-3),
+    var(--color-chart-4) var(--stop-3) var(--stop-4),
+    var(--color-chart-5) var(--stop-4) 100%
+  );
+}
+
+/* ----- CENTRO DE LA DONA ----- */
+.donut__center {
+  position: absolute; /* Lo pone encima de los colores */
+  inset: 24px; /* Deja 24px de anillo alrededor */
+  display: flex; /* Apila el número y el texto */
+  flex-direction: column; /* Uno debajo del otro */
+  align-items: center; /* Centra en horizontal */
+  justify-content: center; /* Centra en vertical */
+  border-radius: 50%; /* Lo hace un círculo */
+  background-color: var(
+    --color-surface
+  ); /* Blanco. Tapa el medio y forma el agujero */
+}
+
+.donut__value {
+  font-size: 17px; /* Tamaño del número */
+  font-weight: 800; /* Negrita fuerte */
+  color: var(--color-text); /* Texto oscuro */
+}
+
+.donut__label {
+  font-size: 12px; /* Tamaño de la palabra "Egresos" */
+  color: var(--color-text-muted); /* Gris claro */
+}
+
+/* ----- LEYENDA ----- */
+.legend {
+  display: flex; /* Apila las filas */
+  flex: 1; /* Ocupa el espacio que sobra */
+  flex-direction: column; /* Una fila debajo de otra */
+  gap: 12px; /* Separa las filas */
+  min-width: 0; /* Permite achicarse */
+  max-width: 280px;/* Limita el ancho */
+  list-style: none; /* Quita los puntos de la lista */
+}
+
+.legend__item {
+  display: flex; /* Pone puntito, nombre y porcentaje en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 10px; /* Separa los elementos */
+  font-size: 14px; /* Tamaño del texto */
+}
+
+.legend__dot {
+  flex-shrink: 0; /* El cuadradito nunca se achica */
+  width: 12px; /* Ancho del cuadradito */
+  height: 12px; /* Alto del cuadradito */
+  border-radius: 4px; /* Esquinas redondeadas */
+}
+
+.legend__name {
+  flex: 1; /* El nombre ocupa el espacio y empuja el porcentaje */
+  color: var(--color-text-secondary); /* Gris oscuro */
+}
+
+.legend__percent {
+  font-weight: 700; /* Negrita */
+  color: var(--color-text); /* Texto oscuro */
+}
+
+/* Color de cada cuadradito. Sigue el mismo orden de la dona. */
+.legend__item:nth-child(1) .legend__dot {
+  background-color: var(--color-chart-1);
+} /* Azul */
+.legend__item:nth-child(2) .legend__dot {
+  background-color: var(--color-chart-2);
+} /* Turquesa */
+.legend__item:nth-child(3) .legend__dot {
+  background-color: var(--color-chart-3);
+} /* Violeta */
+.legend__item:nth-child(4) .legend__dot {
+  background-color: var(--color-chart-4);
+} /* Naranja */
+.legend__item:nth-child(5) .legend__dot {
+  background-color: var(--color-chart-5);
+} /* Rojo */
+
+/* ==========================================================
+   PARTE 3: PANEL "ÚLTIMOS MOVIMIENTOS"
+   ========================================================== */
+
+/* ----- TABLA ----- */
+.movements-table {
+  width: 100%; /* Ocupa todo el ancho */
+  table-layout: fixed; /* Respeta los anchos de las columnas */
+  border-collapse: separate; /* Permite que el encabezado fijo conserve su borde */
+  border-spacing: 0; /* Sin espacio entre celdas */
+}
+
+/* ----- ENCABEZADO ----- */
+.movements-table th {
+  position: sticky; /* Se queda fijo al hacer scroll */
+  top: 0; /* Se pega arriba */
+  z-index: 1; /* Queda encima de las filas */
+  padding: 12px 20px; /* Espacio interno */
+  border-bottom: 1px solid var(--color-border); /* Línea gris debajo */
+  background-color: var(--color-background); /* Fondo gris muy claro */
+  font-size: 12px; /* Tamaño del texto */
+  font-weight: 700; /* Negrita */
+  letter-spacing: 0.06em; /* Separa un poco las letras */
+  text-align: left; /* Alinea a la izquierda */
+  text-transform: uppercase; /* Pasa a mayúsculas */
+  color: var(--color-text-secondary); /* Gris oscuro */
+}
+
+/* Ancho de cada columna. La de descripción toma lo que sobra. */
+.movements-table .col-date {
+  width: 14%;
+} /* Columna fecha */
+.movements-table .col-category {
+  width: 24%;
+} /* Columna categoría */
+.movements-table .col-amount {
+  width: 20%;
+  text-align: right;
+} /* Columna importe a la derecha */
+
+/* ----- CELDAS ----- */
+.movements-table td {
+  padding: 10px 20px; /* Espacio interno */
+  border-bottom: 1px solid var(--color-border); /* Línea gris debajo de cada fila */
+  font-size: 14px; /* Tamaño del texto */
+  vertical-align: middle; /* Centra en vertical */
+}
+
+.movements-table tr:last-child td {
+  border-bottom: none; /* La última fila no lleva línea */
+}
+
+/* ----- CELDA FECHA ----- */
+.movement-row__date {
+  font-size: 15px; /* Tamaño de la fecha */
+  color: var(--color-text-secondary); /* Gris oscuro */
+}
+
+/* ----- CELDA DESCRIPCIÓN ----- */
+.movement-row__description {
+  display: flex; /* Pone icono y nombre en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 12px; /* Separa icono y nombre */
+}
+
+.movement-row__icon {
+  display: inline-flex; /* Permite centrar el icono */
+  flex-shrink: 0; /* El círculo nunca se achica */
+  align-items: center; /* Centra en vertical */
+  justify-content: center; /* Centra en horizontal */
+  width: 32px; /* Ancho del círculo */
+  height: 32px; /* Alto del círculo */
+  border-radius: 50%; /* Lo hace redondo */
+}
+
+.movement-row__icon .material-symbols-outlined {
+  font-size: 18px; /* Tamaño de la flecha */
+}
+
+.movement-row__name {
+  overflow: hidden; /* Corta el texto largo */
+  font-weight: 700; /* Negrita */
+  text-overflow: ellipsis; /* Pone "..." si el texto es largo */
+  white-space: nowrap; /* Evita saltos de línea */
+  color: var(--color-text); /* Texto oscuro */
+}
+
+/* ----- CELDA IMPORTE ----- */
+.movement-row__amount {
+  font-weight: 700; /* Negrita */
+  font-variant-numeric: tabular-nums; /* Números del mismo ancho. Se alinean mejor */
+  text-align: right; /* Alinea a la derecha */
+  white-space: nowrap; /* Evita saltos de línea */
+}
+
+/* ----- COLORES SEGÚN EL TIPO ----- */
+/* Ingreso: verde */
+.movement-row--income .movement-row__icon {
+  background-color: var(--color-income-soft); /* Fondo verde claro */
+  color: var(--color-income); /* Flecha verde */
+}
+.movement-row--income .movement-row__amount {
+  color: var(--color-income); /* Importe verde */
+}
+
+/* Egreso: rojo */
+.movement-row--expense .movement-row__icon {
+  background-color: var(--color-expense-soft); /* Fondo rojo claro */
+  color: var(--color-expense); /* Flecha roja */
+}
+.movement-row--expense .movement-row__amount {
+  color: var(--color-expense); /* Importe rojo */
+}
+
+/* ----- ETIQUETA DE CATEGORÍA ----- */
+.category-chip {
+  display: inline-flex; /* Pone puntito y nombre en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 8px; /* Separa puntito y nombre */
+  padding: 4px 12px; /* Espacio interno */
+  border-radius: 999px; /* Forma de píldora */
+  background-color: var(--color-surface-secondary); /* Fondo gris claro */
+  font-size: 13px; /* Tamaño del texto */
+  font-weight: 600; /* Negrita media */
+  color: var(--color-text); /* Texto oscuro */
+}
+
+.category-chip__dot {
+  width: 8px; /* Ancho del puntito */
+  height: 8px; /* Alto del puntito */
+  border-radius: 50%; /* Lo hace redondo */
+  background-color: var(
+    --dot-color
+  ); /* Color que viene del HTML (--dot-color) */
+}
+
+/* ==========================================================
+   PARTE 4: PANEL "PARA ATENDER"
+   ========================================================== */
+
+/* ----- LISTA ----- */
+.attention-list {
+  list-style: none; /* Quita los puntos de la lista */
+}
+
+/* ----- ÍTEM ----- */
+.attention-item {
+  display: flex; /* Pone icono, texto y botón en fila */
+  align-items: center; /* Centra en vertical */
+  gap: 12px; /* Separa los elementos */
+  padding: 12px 20px; /* Espacio interno */
+  border-bottom: 1px solid var(--color-border); /* Línea gris debajo de cada ítem */
+}
+
+.attention-item:last-child {
+  border-bottom: none; /* El último ítem no lleva línea */
+}
+
+/* ----- ICONO CUADRADO ----- */
+.attention-item__icon {
+  display: inline-flex; /* Permite centrar el icono */
+  flex-shrink: 0; /* El cuadrado nunca se achica */
+  align-items: center; /* Centra en vertical */
+  justify-content: center; /* Centra en horizontal */
+  width: 36px; /* Ancho del cuadrado */
+  height: 36px; /* Alto del cuadrado */
+  border-radius: 10px; /* Esquinas redondeadas */
+}
+
+.attention-item__icon .material-symbols-outlined {
+  font-size: 20px; /* Tamaño del icono */
+}
+
+/* ----- TEXTO ----- */
+.attention-item__text {
+  flex: 1; /* Ocupa el espacio y empuja el botón a la derecha */
+  min-width: 0; /* Permite achicarse */
+}
+
+.attention-item__title {
+  font-size: 14px; /* Tamaño del título */
+  font-weight: 700; /* Negrita */
+  color: var(--color-text); /* Texto oscuro */
+}
+
+.attention-item__subtitle {
+  margin-top: 2px; /* Separa del título */
+  font-size: 12.5px; /* Tamaño del subtítulo */
+  color: var(--color-text-secondary); /* Gris oscuro */
+}
+
+/* ----- BOTÓN DE LA DERECHA ("Ver", "Cargar") ----- */
+.attention-item__action {
+  flex-shrink: 0; /* El botón nunca se achica */
+  padding: 0; /* Quita el relleno del botón */
+  border: none; /* Quita el borde del botón */
+  background: transparent; /* Quita el fondo del botón */
+  font-family: inherit; /* Usa la misma letra de la página */
+  font-size: 14px; /* Tamaño del texto */
+  font-weight: 600; /* Negrita media */
+  color: var(--color-text-link); /* Azul de link */
+  cursor: pointer; /* Muestra la manito al pasar el mouse */
+}
+
+.attention-item__action:hover {
+  color: var(--color-accent-hover); /* Azul más oscuro al pasar el mouse */
+}
+
+/* ----- COLORES SEGÚN EL TIPO DE AVISO ----- */
+/* Amarillo: stock bajo */
+.attention-item--warning .attention-item__icon {
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+/* Rojo: cobros vencidos */
+.attention-item--danger .attention-item__icon {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Azul: pagos próximos */
+.attention-item--info .attention-item__icon {
+  background-color: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+/* Verde: tareas del día */
+.attention-item--success .attention-item__icon {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}

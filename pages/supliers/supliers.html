@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veyro</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="supliers-style.css">
+    <link rel="stylesheet" href="supliers-modals.css">
+</head>
+
+<body>
+    <aside class="aside">
+        <div>
+            <div class="app-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+                    <defs>
+                        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#3563f6" />
+                            <stop offset="1" stop-color="#19b7a0" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="34" height="34" rx="10" fill="url(#lg)" />
+                    <path d="M9 10.5 15.2 24c.4.9 1.6.9 2 0L25 10.5" fill="none" stroke="#fff" stroke-width="3.2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h1>Veyro</h1>
+            </div>
+            <h4 class="h4">menu</h4>
+            <nav class="aside__nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a class="nav__link active" href="../../index.html">
+                            <span class="material-symbols-outlined">home</span>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a class="nav__link active" href="../movement/movement.html">
+                            <span class="material-symbols-outlined">Sync_Alt</span>
+                            Movements
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a class="nav__link active" href="../inventory/inventory.html">
+                            <span class="material-symbols-outlined">package_2</span>
+                            Inventory
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a class="nav__link active" href="#">
+                            <span class="material-symbols-outlined">Local_Shipping</span>
+                            Suppliers
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a class="nav__link active" href="../debtors/debtors.html">
+                            <span class="material-symbols-outlined">Group</span>
+                            Debtors
+                        </a>
+                    </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../settings/settings.html">
+              <span class="material-symbols-outlined">settings</span>
+              Settings
+            </a>
+          </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="bussiness">
+            <div class="left">
+                <img class="bussiness__img" src="" alt="">
+            </div>
+            <div class="right">
+                <h2 class="bussiness__name">Bookstore</h2>
+                <p class="bussiness__text">My bussiness</p>
+            </div>
+        </div>
+    </aside>
+    <main class="suppliers-page">
+
+        <header class="page-header">
+
+            <div class="page-header__left">
+                <h2 class="page-header__title">Suppliers and creditors</h2>
+                <p class="page-header__subtitle">Who you buy from and how much you owe</p>
+            </div>
+
+            <div class="page-header__actions">
+                <button type="button" class="button" id="register-payment-btn">
+                    <span class="material-symbols-outlined">check</span>
+                    Register payment
+                </button>
+                <button type="button" class="button button--primary" id="new-supplier-btn">
+                    <span class="material-symbols-outlined">add</span>
+                    New supplier
+                </button>
+            </div>
+        </header>
+
+        <div class="suppliers-content" id="suppliers-content">
+
+            <section class="suppliers-main">
+
+                <div class="kpi-row">
+
+                    <article class="kpi-card">
+                        <span class="kpi-card__icon kpi-card__icon--danger">
+                            <span class="material-symbols-outlined">account_balance_wallet</span>
+                        </span>
+                        <div class="kpi-card__text">
+                            <p class="kpi-card__label">Total to pay</p>
+                            <p class="kpi-card__value" id="kpi-total-to-pay">$ 0</p>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-card__icon kpi-card__icon--danger">
+                            <span class="material-symbols-outlined">warning</span>
+                        </span>
+                        <div class="kpi-card__text">
+                            <p class="kpi-card__label">Overdue</p>
+                            <p class="kpi-card__value" id="kpi-overdue">$ 0</p>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-card__icon kpi-card__icon--warning">
+                            <span class="material-symbols-outlined">schedule</span>
+                        </span>
+                        <div class="kpi-card__text">
+                            <p class="kpi-card__label">Due this week</p>
+                            <p class="kpi-card__value" id="kpi-due-week">$ 0</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="suppliers-toolbar">
+
+                    <div class="tabs" id="suppliers-tabs" role="tablist" aria-label="Supplier lists">
+                        <button type="button" class="tabs__item" role="tab" data-tab="suppliers" aria-selected="true">
+                            Suppliers
+                            <span class="tabs__count" id="tab-suppliers-count">0</span>
+                        </button>
+                        <button type="button" class="tabs__item" role="tab" data-tab="creditors" aria-selected="false">
+                            Other creditors
+                            <span class="tabs__count" id="tab-creditors-count">0</span>
+                        </button>
+                    </div>
+
+                    <div class="search-box">
+                        <span class="material-symbols-outlined search-box__icon">search</span>
+                        <input type="text" class="search-box__input" id="supplier-search" name="search"
+                            placeholder="Search supplier..." aria-label="Search supplier">
+                    </div>
+                </div>
+
+                <section class="suppliers-table-card">
+
+                    <div class="suppliers-table-scroll">
+                        <table class="suppliers-table" id="suppliers-table">
+
+                            <thead>
+                                <tr>
+                                    <th class="col-supplier">Supplier</th>
+                                    <th class="col-amount">Amount due</th>
+                                    <th class="col-date">Due date</th>
+                                    <th class="col-status">Status</th>
+                                    <th class="col-arrow"><span class="visually-hidden">Open</span></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="suppliers-body">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <footer class="suppliers-table-footer">
+                        <p class="suppliers-table-footer__text">
+                            Showing <span id="suppliers-shown">0</span> of <span id="suppliers-total">0</span> <span id="suppliers-word">suppliers</span>
+                        </p>
+                        <button type="button" class="text-link" id="payment-history-link">View payment history</button>
+                    </footer>
+                </section>
+            </section>
+
+            <section class="supplier-detail" id="supplier-detail" aria-label="Supplier detail">
+
+                <div class="supplier-detail__top">
+                    <span class="supplier-detail__avatar" id="detail-avatar">L</span>
+                    <div>
+                        <h3 class="supplier-detail__name" id="detail-name">Lácteos del Sur</h3> 
+                        <p class="supplier-detail__meta" id="detail-meta">Lácteos · Supplier since 2023</p> 
+                    </div>
+                <div class="supplier-detail__tools">
+                    <button type="button" class="icon-button" id="detail-more-btn" aria-label="More options">
+                        <span class="material-symbols-outlined">more_horiz</span>
+                    </button>
+                    <button type="button" class="icon-button" id="detail-close-btn" aria-label="Close detail">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div> 
+                </div> 
+ 
+                <ul class="supplier-detail__contact"> 
+                    <li class="supplier-detail__contact-item"> 
+                        <span class="material-symbols-outlined">person</span> 
+                        <span id="detail-contact-name">Laura Ferrari</span> 
+                    </li> 
+                    <li class="supplier-detail__contact-item"> 
+                        <span class="material-symbols-outlined">call</span> 
+                        <span id="detail-contact-phone">11 5234-7781</span> 
+                    </li> 
+                </ul> 
+ 
+                <div class="balance-box">
+                    <p class="balance-box__label">Balance due</p>
+                    <p class="balance-box__amount" id="detail-balance">$ 73.600</p>
+                    <p class="balance-box__due" id="detail-due">Due 15/10 · in 3 days</p>
+                </div>
+
+                <div class="supplier-detail__actions">
+                    <button type="button" class="button button--primary button--block" id="detail-register-payment">
+                        <span class="material-symbols-outlined">check</span>
+                        Register payment
+                    </button>
+                    <button type="button" class="button button--block" id="detail-register-purchase">
+                        <span class="material-symbols-outlined">add</span>
+                        Register credit purchase
+                    </button>
+                </div>
+
+                <h4 class="supplier-detail__section-title">Latest movements</h4>
+
+                <ul class="detail-movements" id="detail-movements">
+                </ul>
+            </section>
+
+        </div>
+    </main>
+    <!-- ===== MODAL: NEW / EDIT SUPPLIER ===== -->
+    <dialog class="modal" id="supplier-dialog" aria-labelledby="supplier-dialog-title">
+        <form class="modal__form" id="supplier-form">
+            <h3 class="modal__title" id="supplier-dialog-title">New supplier</h3>
+            <div class="segmented" role="radiogroup" aria-label="Type">
+                <input type="radio" name="supplier-kind" id="supplier-kind-supplier" value="supplier" checked />
+                <label for="supplier-kind-supplier">Supplier</label>
+                <input type="radio" name="supplier-kind" id="supplier-kind-creditor" value="creditor" />
+                <label for="supplier-kind-creditor">Other creditor</label>
+            </div>
+            <div class="modal__grid">
+                <div class="field field--full">
+                    <label for="supplier-name">Name</label>
+                    <input type="text" id="supplier-name" maxlength="60" placeholder="Name you give them" required />
+                </div>
+                <div class="field field--full">
+                    <label for="supplier-provides">What they provide (optional)</label>
+                    <input type="text" id="supplier-provides" maxlength="60" placeholder="Example: Drinks" />
+                </div>
+                <div class="field">
+                    <label for="supplier-contact">Contact person (optional)</label>
+                    <input type="text" id="supplier-contact" maxlength="60" />
+                </div>
+                <div class="field">
+                    <label for="supplier-phone">Phone (optional)</label>
+                    <input type="text" id="supplier-phone" maxlength="30" />
+                </div>
+                <div class="field field--full">
+                    <label for="supplier-since">Supplier since</label>
+                    <input type="date" id="supplier-since" required />
+                </div>
+                <div class="modal__group" id="supplier-opening-group">
+                    <p class="modal__group-title">Opening debt (optional)</p>
+                    <p class="modal__text">Use this for money you already owed before using the app.</p>
+                    <div class="modal__group-fields">
+                        <div class="field">
+                            <label for="supplier-opening-amount">Amount ($)</label>
+                            <input type="number" id="supplier-opening-amount" min="0.01" step="0.01" placeholder="0,00" />
+                        </div>
+                        <div class="field">
+                            <label for="supplier-opening-due">Due date</label>
+                            <input type="date" id="supplier-opening-due" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="modal__error" id="supplier-error" role="alert" hidden></p>
+            <div class="modal__actions">
+                <button type="button" class="modal-button" id="supplier-cancel">Cancel</button>
+                <button type="submit" class="modal-button modal-button--primary" id="supplier-save">Save supplier</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== MODAL: CREDIT PURCHASE ===== -->
+    <dialog class="modal" id="purchase-dialog" aria-labelledby="purchase-dialog-title">
+        <form class="modal__form" id="purchase-form">
+            <h3 class="modal__title" id="purchase-dialog-title">Register credit purchase</h3>
+            <p class="modal__text" id="purchase-supplier-name"></p>
+            <div class="modal__grid">
+                <div class="field">
+                    <label for="purchase-date">Purchase date</label>
+                    <input type="date" id="purchase-date" required />
+                </div>
+                <div class="field">
+                    <label for="purchase-amount">Amount ($)</label>
+                    <input type="number" id="purchase-amount" min="0.01" step="0.01" placeholder="0,00" required />
+                </div>
+                <div class="field field--full">
+                    <label for="purchase-note">Invoice number or note (optional)</label>
+                    <input type="text" id="purchase-note" maxlength="60" placeholder="Example: Invoice A-0012" />
+                </div>
+                <div class="field field--full">
+                    <label for="purchase-due">Due date</label>
+                    <input type="date" id="purchase-due" required />
+                </div>
+            </div>
+            <p class="modal__error" id="purchase-error" role="alert" hidden></p>
+            <div class="modal__actions">
+                <button type="button" class="modal-button" id="purchase-cancel">Cancel</button>
+                <button type="submit" class="modal-button modal-button--primary">Save purchase</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== MODAL: REGISTER PAYMENT ===== -->
+    <dialog class="modal" id="payment-dialog" aria-labelledby="payment-dialog-title">
+        <form class="modal__form" id="payment-form">
+            <h3 class="modal__title" id="payment-dialog-title">Register payment</h3>
+            <p class="modal__text">The payment is also saved as an expense in Movements.</p>
+            <div class="modal__grid">
+                <div class="field field--full">
+                    <label for="payment-supplier">Supplier</label>
+                    <select id="payment-supplier" required></select>
+                </div>
+                <div class="field">
+                    <label for="payment-date">Date</label>
+                    <input type="date" id="payment-date" required />
+                </div>
+                <div class="field">
+                    <label for="payment-method">Payment method</label>
+                    <select id="payment-method" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="cash">Cash</option>
+                        <option value="transfer">Transfer</option>
+                        <option value="card">Card</option>
+                    </select>
+                </div>
+                <div class="field field--full">
+                    <label for="payment-amount">Amount ($)</label>
+                    <input type="number" id="payment-amount" min="0.01" step="0.01" placeholder="0,00" required />
+                    <p class="field__hint field__hint--muted" id="payment-debt-hint"></p>
+                </div>
+            </div>
+            <p class="modal__error" id="payment-error" role="alert" hidden></p>
+            <div class="modal__actions">
+                <button type="button" class="modal-button" id="payment-cancel">Cancel</button>
+                <button type="submit" class="modal-button modal-button--primary">Save payment</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== MODAL: PAYMENT HISTORY ===== -->
+    <dialog class="modal modal--wide" id="history-dialog" aria-labelledby="history-dialog-title">
+        <div class="modal__form">
+            <h3 class="modal__title" id="history-dialog-title">Payment history</h3>
+            <div class="field">
+                <label for="history-filter">Supplier</label>
+                <select id="history-filter"></select>
+            </div>
+            <div class="history-scroll">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Supplier</th>
+                            <th>Payment method</th>
+                            <th class="history-table__amount">Amount</th>
+                            <th class="history-table__action"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+            <div class="modal__actions modal__actions--split">
+                <span class="history-total" id="history-total">Total: $ 0</span>
+                <button type="button" class="modal-button" id="history-close">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===== MODAL: CONFIRM ===== -->
+    <dialog class="modal modal--small" id="confirm-dialog" aria-labelledby="confirm-title">
+        <form method="dialog" class="modal__form">
+            <h3 class="modal__title" id="confirm-title">Are you sure?</h3>
+            <p class="modal__text" id="confirm-message"></p>
+            <div class="modal__actions">
+                <button value="no" class="modal-button">Cancel</button>
+                <button value="yes" class="modal-button modal-button--danger">Delete</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== DETAIL MENU (three dots) ===== -->
+    <div class="row-menu" id="detail-menu" hidden>
+        <button type="button" class="row-menu__item" id="detail-menu-edit">
+            <span class="material-symbols-outlined">edit</span>
+            Edit supplier
+        </button>
+        <button type="button" class="row-menu__item row-menu__item--danger" id="detail-menu-delete">
+            <span class="material-symbols-outlined">delete</span>
+            Delete supplier
+        </button>
+    </div>
+
+    <!-- ===== FLOATING NOTICE ===== -->
+    <p class="toast" id="toast" role="alert" hidden></p>
+
+    <script src="../../negocio.js"></script>
+  <script src="supliers.js"></script>
+</body>
+
+</html>

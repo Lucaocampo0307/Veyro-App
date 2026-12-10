@@ -1,0 +1,40 @@
+/* ==========================================================
+   INICIO - Detalles de las partes que ahora llena JavaScript
+   Usa las variables de colores de style.css
+   ========================================================== */
+
+/* Flechas de mes apagadas (primer mes o mes actual) */
+.date-nav__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Balance negativo en rojo */
+.home-negative {
+  color: var(--color-expense);
+}
+
+/* Dona sin egresos: círculo gris */
+.donut.donut--empty {
+  background: var(--color-surface-secondary);
+}
+
+/* Mensajes cuando no hay datos */
+.legend__empty,
+.attention-empty {
+  list-style: none;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.attention-empty {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.home-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

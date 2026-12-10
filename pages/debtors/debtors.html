@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veyro</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="debtors-style.css">
+    <link rel="stylesheet" href="debtors-modals.css">
+</head>
+<body>
+    <aside class="aside">
+        <div>
+        <div class="app-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3563f6"/><stop offset="1" stop-color="#19b7a0"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#lg)"/><path d="M9 10.5 15.2 24c.4.9 1.6.9 2 0L25 10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h1>Veyro</h1>
+        </div>
+        <h4 class="h4">menu</h4>
+        <nav class="aside__nav">
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a class="nav__link active" href="../../index.html">
+                        <span class="material-symbols-outlined">home</span>
+                        Home
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link active" href="../movement/movement.html">
+                        <span class="material-symbols-outlined">Sync_Alt</span>
+                        Movements
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link active" href="../inventory/inventory.html">
+                        <span class="material-symbols-outlined">package_2</span>
+                        Inventory
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link active" href="../supliers/supliers.html">
+                        <span class="material-symbols-outlined">Local_Shipping</span>
+                        Suppliers
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link active" href="#">
+                        <span class="material-symbols-outlined">Group</span>
+                        Debtors
+                    </a>
+                </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../settings/settings.html">
+              <span class="material-symbols-outlined">settings</span>
+              Settings
+            </a>
+          </li>
+            </ul>
+        </nav>
+        </div>
+        <div class="bussiness">
+            <div class="left">
+                <img class="bussiness__img" src="" alt="">
+            </div>
+            <div class="right">
+                <h2 class="bussiness__name">Bookstore</h2>
+                <p class="bussiness__text">My bussiness</p>
+            </div>
+        </div>
+    </aside>
+    <main class="debtors-page">
+
+    <header class="page-header">
+        <div class="page-header__left">
+            <h2 class="page-header__title">Debtors</h2>
+            <p class="page-header__subtitle">Who owes you and how much</p>
+        </div>
+        <div class="page-header__actions">
+            <button type="button" class="button" id="register-collection-btn">
+                <span class="material-symbols-outlined">check</span>
+                Register collection
+            </button>
+            <button type="button" class="button button--primary" id="new-debtor-btn">
+                <span class="material-symbols-outlined">add</span>
+                New debtor
+            </button>
+        </div>
+    </header>
+
+    <div class="debtors-content" id="debtors-content">
+
+        <div class="kpi-row">
+            <article class="kpi-card">
+                <span class="kpi-card__icon kpi-card__icon--accent">
+                    <span class="material-symbols-outlined">group</span>
+                </span>
+                <div class="kpi-card__text">
+                    <p class="kpi-card__label">Total owed</p>
+                    <p class="kpi-card__value" id="kpi-total-owed">$ 0</p>
+                </div>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-card__icon kpi-card__icon--info">
+                    <span class="material-symbols-outlined">schedule</span>
+                </span>
+                <div class="kpi-card__text">
+                    <p class="kpi-card__label">On time</p>
+                    <p class="kpi-card__value" id="kpi-on-time">$ 0</p>
+                </div>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-card__icon kpi-card__icon--danger">
+                    <span class="material-symbols-outlined">warning</span>
+                </span>
+                <div class="kpi-card__text">
+                    <p class="kpi-card__label">Delinquent</p>
+                    <p class="kpi-card__value" id="kpi-delinquent">$ 0</p>
+                </div>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-card__icon kpi-card__icon--neutral">
+                    <span class="material-symbols-outlined">close</span>
+                </span>
+                <div class="kpi-card__text">
+                    <p class="kpi-card__label">Uncollectible</p>
+                    <p class="kpi-card__value" id="kpi-uncollectible">$ 0</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="debtors-toolbar">
+            <div class="debtor-filters" id="debtor-filters" role="radiogroup" aria-label="Debtor type">
+                <input type="radio" class="debtor-filters__input" name="debtor-filter" id="filter-all" value="all" checked>
+                <label class="debtor-filters__label" for="filter-all">All <span class="debtor-filters__count" id="count-all">0</span></label>
+
+                <input type="radio" class="debtor-filters__input" name="debtor-filter" id="filter-sale" value="sale">
+                <label class="debtor-filters__label" for="filter-sale">By sales <span class="debtor-filters__count" id="count-sale">0</span></label>
+
+                <input type="radio" class="debtor-filters__input" name="debtor-filter" id="filter-delinquent" value="delinquent">
+                <label class="debtor-filters__label" for="filter-delinquent">Delinquent <span class="debtor-filters__count" id="count-delinquent">0</span></label>
+
+                <input type="radio" class="debtor-filters__input" name="debtor-filter" id="filter-uncollectible" value="uncollectible">
+                <label class="debtor-filters__label" for="filter-uncollectible">Uncollectible <span class="debtor-filters__count" id="count-uncollectible">0</span></label>
+
+                <input type="radio" class="debtor-filters__input" name="debtor-filter" id="filter-various" value="various">
+                <label class="debtor-filters__label" for="filter-various">Various <span class="debtor-filters__count" id="count-various">0</span></label>
+                <input type="radio" class="debtor-filters__input" name="debtor-filter" id="filter-collected" value="collected">
+                <label class="debtor-filters__label" for="filter-collected">Collected <span class="debtor-filters__count" id="count-collected">0</span></label>
+            </div>
+
+            <div class="search-box">
+                <span class="material-symbols-outlined search-box__icon">search</span>
+                <input type="text" class="search-box__input" id="debtor-search" name="search" placeholder="Search debtor..." aria-label="Search debtor">
+            </div>
+        </div>
+
+        <section class="debtors-table-card">
+            <table class="debtors-table" id="debtors-table">
+                <thead>
+                    <tr>
+                        <th class="col-debtor">Debtor</th>
+                        <th class="col-type">Type</th>
+                        <th class="col-original">Original debt</th>
+                        <th class="col-balance">Balance (bar: already collected)</th>
+                        <th class="col-due">Due date</th>
+                        <th class="col-action"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody id="debtors-body">
+                </tbody>
+            </table>
+        </section>
+
+        <div class="debtors-panels">
+
+            <section class="panel" id="debt-status-panel">
+                <header class="panel__header">
+                    <h3 class="panel__title">Debt status</h3>
+                </header>
+                <div class="debt-status">
+                    <div class="debt-bar" id="debt-status-bar">
+                        <span class="debt-bar__segment debt-bar__segment--current" style="--size: 66;"></span>
+                        <span class="debt-bar__segment debt-bar__segment--overdue" style="--size: 23;"></span>
+                        <span class="debt-bar__segment debt-bar__segment--uncollectible" style="--size: 11;"></span>
+                    </div>
+                    <ul class="debt-legend" id="debt-status-legend">
+                        <li class="debt-legend__item debt-legend__item--current" data-key="current">
+                            <span class="debt-legend__dot"></span>
+                            <span class="debt-legend__name">Not yet due</span>
+                            <span class="debt-legend__amount">$ 254.500</span>
+                            <span class="debt-legend__percent">66%</span>
+                        </li>
+                        <li class="debt-legend__item debt-legend__item--overdue" data-key="overdue">
+                            <span class="debt-legend__dot"></span>
+                            <span class="debt-legend__name">Overdue</span>
+                            <span class="debt-legend__amount">$ 87.500</span>
+                            <span class="debt-legend__percent">23%</span>
+                        </li>
+                        <li class="debt-legend__item debt-legend__item--uncollectible" data-key="uncollectible">
+                            <span class="debt-legend__dot"></span>
+                            <span class="debt-legend__name">Uncollectible</span>
+                            <span class="debt-legend__amount">$ 42.000</span>
+                            <span class="debt-legend__percent">11%</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel" id="upcoming-panel">
+                <header class="panel__header">
+                    <h3 class="panel__title">Upcoming collections</h3>
+                    <button type="button" class="text-link text-link--icon" id="view-calendar-link">
+                        View calendar
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </header>
+                <ul class="upcoming-list" id="upcoming-list">
+                </ul>
+            </section>
+
+        </div>
+    </div>
+</main>
+    <!-- ===== MODAL: NEW / EDIT DEBTOR ===== -->
+    <dialog class="modal" id="debtor-dialog" aria-labelledby="debtor-dialog-title">
+        <form class="modal__form" id="debtor-form">
+            <h3 class="modal__title" id="debtor-dialog-title">New debtor</h3>
+            <div class="segmented" role="radiogroup" aria-label="Type">
+                <input type="radio" name="debtor-kind" id="debtor-kind-sale" value="sale" checked />
+                <label for="debtor-kind-sale">Sale</label>
+                <input type="radio" name="debtor-kind" id="debtor-kind-various" value="various" />
+                <label for="debtor-kind-various">Various</label>
+            </div>
+            <div class="modal__grid">
+                <div class="field field--full">
+                    <label for="debtor-name">Name</label>
+                    <input type="text" id="debtor-name" maxlength="60" placeholder="Who owes you" required />
+                </div>
+                <div class="field">
+                    <label for="debtor-amount">Amount ($)</label>
+                    <input type="number" id="debtor-amount" min="0.01" step="0.01" placeholder="0,00" required />
+                </div>
+                <div class="field">
+                    <label for="debtor-due">Due date</label>
+                    <input type="date" id="debtor-due" required />
+                </div>
+                <div class="field field--full">
+                    <label for="debtor-note">Note (optional)</label>
+                    <input type="text" id="debtor-note" maxlength="80" placeholder="Example: Books sold on credit" />
+                </div>
+            </div>
+            <p class="modal__error" id="debtor-error" role="alert" hidden></p>
+            <div class="modal__actions">
+                <button type="button" class="modal-button" id="debtor-cancel">Cancel</button>
+                <button type="submit" class="modal-button modal-button--primary" id="debtor-save">Save debtor</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== MODAL: VIEW ===== -->
+    <dialog class="modal" id="view-dialog" aria-labelledby="view-name">
+        <div class="modal__form">
+            <div class="view-header">
+                <h3 class="modal__title" id="view-name"></h3>
+                <span class="debtor-type" id="view-type"></span>
+            </div>
+            <dl class="detail-list">
+                <dt>Original debt</dt>
+                <dd id="view-original"></dd>
+                <dt>Collected</dt>
+                <dd id="view-collected"></dd>
+                <dt>Balance</dt>
+                <dd id="view-balance"></dd>
+                <dt>Due date</dt>
+                <dd id="view-due"></dd>
+                <dt>Note</dt>
+                <dd id="view-note"></dd>
+            </dl>
+            <p class="view-section-title">Collections</p>
+            <ul class="collection-list" id="view-collections"></ul>
+            <div class="modal__actions modal__actions--split">
+                <button type="button" class="modal-button modal-button--danger" id="view-delete">Delete</button>
+                <div class="modal__buttons">
+                    <button type="button" class="modal-button" id="view-reactivate">Mark as collectible again</button>
+                    <button type="button" class="modal-button" id="view-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===== MODAL: COLLECT ===== -->
+    <dialog class="modal" id="collect-dialog" aria-labelledby="collect-dialog-title">
+        <form class="modal__form" id="collect-form">
+            <h3 class="modal__title" id="collect-dialog-title">Register collection</h3>
+            <p class="modal__text">The collection is also saved as an income in Movements.</p>
+            <div class="modal__grid">
+                <div class="field field--full">
+                    <label for="collect-debtor">Debt</label>
+                    <select id="collect-debtor" required></select>
+                </div>
+                <div class="field">
+                    <label for="collect-date">Date</label>
+                    <input type="date" id="collect-date" required />
+                </div>
+                <div class="field">
+                    <label for="collect-method">Payment method</label>
+                    <select id="collect-method" required>
+                        <option value="cash" selected>Cash</option>
+                        <option value="transfer">Transfer</option>
+                        <option value="card">Card</option>
+                    </select>
+                </div>
+                <div class="field field--full">
+                    <label for="collect-amount">Amount ($)</label>
+                    <input type="number" id="collect-amount" min="0.01" step="0.01" placeholder="0,00" required />
+                    <p class="field__hint field__hint--muted" id="collect-balance-hint"></p>
+                </div>
+            </div>
+            <p class="modal__error" id="collect-error" role="alert" hidden></p>
+            <div class="modal__actions">
+                <button type="button" class="modal-button" id="collect-cancel">Cancel</button>
+                <button type="submit" class="modal-button modal-button--primary">Save collection</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== MODAL: CALENDAR ===== -->
+    <dialog class="modal" id="calendar-dialog" aria-labelledby="calendar-dialog-title">
+        <div class="modal__form">
+            <h3 class="modal__title" id="calendar-dialog-title">Upcoming collections</h3>
+            <div class="calendar-scroll" id="calendar-body"></div>
+            <div class="modal__actions">
+                <button type="button" class="modal-button" id="calendar-close">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===== MODAL: CONFIRM ===== -->
+    <dialog class="modal modal--small" id="confirm-dialog" aria-labelledby="confirm-title">
+        <form method="dialog" class="modal__form">
+            <h3 class="modal__title" id="confirm-title">Are you sure?</h3>
+            <p class="modal__text" id="confirm-message"></p>
+            <div class="modal__actions">
+                <button value="no" class="modal-button">Cancel</button>
+                <button value="yes" class="modal-button modal-button--danger">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ===== ROW MENU (three dots) ===== -->
+    <div class="row-menu" id="row-menu" hidden>
+        <button type="button" class="row-menu__item" id="row-menu-view">
+            <span class="material-symbols-outlined">visibility</span>
+            View details
+        </button>
+        <button type="button" class="row-menu__item" id="row-menu-edit">
+            <span class="material-symbols-outlined">edit</span>
+            Edit
+        </button>
+        <button type="button" class="row-menu__item" id="row-menu-writeoff">
+            <span class="material-symbols-outlined">block</span>
+            Mark as uncollectible
+        </button>
+        <button type="button" class="row-menu__item row-menu__item--danger" id="row-menu-delete">
+            <span class="material-symbols-outlined">delete</span>
+            Delete
+        </button>
+    </div>
+
+    <!-- ===== FLOATING NOTICE ===== -->
+    <p class="toast" id="toast" role="alert" hidden></p>
+
+    <script src="../../negocio.js"></script>
+  <script src="debtors.js"></script>
+</body>
+</html>

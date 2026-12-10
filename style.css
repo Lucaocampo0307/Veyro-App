@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Bitter:ital,wght@0,100..900;1,100..900&family=Bungee&family=Contrail+One&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nova+Mono&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap");
+
+:root {
+  /* Marca */
+    --color-primary: #101d35;
+    --color-primary-hover: #1b2c4b;
+    --color-accent: #3563f6;
+    --color-accent-hover: #284fd1;
+    --color-accent-soft: #eaf0ff;
+    --color-teal: #19b7a0;
+    --color-teal-soft: #e4f8f4;
+
+  /* Fondos y superficies */
+    --color-background: #f5f7fb;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f0f3f9;
+    --color-surface-secondary: #edf1f7;
+    --color-overlay: #101d3580;
+
+  /* Textos */
+    --color-text: #17243b;
+    --color-text-secondary: #65728a;
+    --color-text-muted: #8b96a8;
+    --color-text-inverse: #ffffff;
+    --color-text-link: #3563f6;
+
+  /* Bordes y separadores */
+    --color-border: #e1e7f0;
+    --color-border-strong: #c9d2e1;
+    --color-focus: #7190ff;
+
+  /* Finanzas */
+    --color-income: #159b76;
+    --color-income-soft: #e5f7ef;
+    --color-expense: #e05260;
+    --color-expense-soft: #fdecef;
+    --color-balance: #3563f6;
+    --color-balance-soft: #eaf0ff;
+
+  /* Estados */
+    --color-success: #16845b;
+    --color-success-soft: #e5f7ef;
+    --color-warning: #d99118;
+    --color-warning-soft: #fff4d9;
+    --color-danger: #d94150;
+    --color-danger-soft: #fdecef;
+    --color-info: #2878d0;
+    --color-info-soft: #e8f2ff;
+
+  /* Gráficos */
+    --color-chart-1: #3563f6;
+    --color-chart-2: #19b7a0;
+    --color-chart-3: #8b6ce8;
+    --color-chart-4: #f0a54b;
+    --color-chart-5: #e05260;
+    --color-chart-6: #4d91d8;
+    --color-chart-grid: #e6ebf3;
+
+  /* Elementos deshabilitados */
+    --color-disabled: #e7ebf2;
+    --color-text-disabled: #a2acbb;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+    font-family: montserrat;
+    background-color: var(--color-background);
+    height: 100%;
+    display: grid;
+    grid-template-columns: 15% 1fr;
+}
+.material-symbols-outlined{
+  font-variation-settings: 'wght' 200, 'FILL' 0, 'GRAD' 0, 'opsz' 24;
+}
+/* --------------- ASIDE SECTION --------------- */
+.aside{
+  background-color: var(--color-primary);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.aside>*{
+  margin: 0 16px;
+}
+.app-logo{
+  display: flex;
+  flex-direction: row;
+  color: var(--color-text-inverse);
+  margin: 12px 0;
+}
+.app-logo>h1{
+  margin-left: 12px;
+  font-weight: 600;
+  user-select: none;
+}
+.h4{
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+/* --------------- NAV SECTION --------------- */
+.nav__list{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 500;
+}
+.nav__item{
+  /* background-color: #fff; */
+  list-style: none;
+  
+}
+.nav__link:hover{
+  /* background-color: color-mix(in srgb, var(--color-accent) 100%, #000 90%); */
+  background-color: var(--color-primary-hover);
+  border-radius: 10px;
+  color: var(--color-text-inverse);
+}
+.nav__link:hover > .material-symbols-outlined{
+  /* color: var(--color-accent-hover); */
+  color: var(--color-text-link);
+}
+.nav__link{
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-text-disabled);
+  margin: 6px 0;
+  padding: 12px;
+  position: relative;
+  transition: all .2s;
+}
+.nav__link.active:hover::before {
+  content: "";          /* 2 */
+  position: absolute;   /* 3 */
+  left: -14px;          /* 4 */
+  top: 10px;
+  bottom: 10px;
+  width: 4px;           /* 5 */
+  border-radius: 0 4px 4px 0;  /* 6 */
+  background: #3563f6;  /* 7 */
+}
+.material-symbols-outlined{
+  margin-right: 8px;
+  font-variation-settings: 'wght' 200;
+}
+/* --------------- OWN BUSSINESS --------------- */
+.bussiness{
+  /* background-color: red; */
+  margin: 8px 16px;
+  padding: 8px;
+  border-top: 1px solid var(--color-text-secondary);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  color: var(--color-text-inverse);
+  font-weight: 300;
+}
+.left{
+  width: 50%;
+}
+.bussiness__img{
+  width: 96px;
+}
+.bussiness__name{
+  font-weight: 500;
+  text-overflow: ellipsis;
+  text-wrap: wrap;
+}
+.bussiness__text{
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}

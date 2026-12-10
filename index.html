@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veyro</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="index-specific-style.css" />
+    <link rel="stylesheet" href="index-extra-style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
+  <body>
+    <aside class="aside">
+      <div>
+        <div class="app-logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+          >
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3563f6" />
+                <stop offset="1" stop-color="#19b7a0" />
+              </linearGradient>
+            </defs>
+            <rect width="34" height="34" rx="10" fill="url(#lg)" />
+            <path
+              d="M9 10.5 15.2 24c.4.9 1.6.9 2 0L25 10.5"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1>Veyro</h1>
+        </div>
+        <h4 class="h4">menu</h4>
+        <nav class="aside__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a class="nav__link active" href="#">
+                <span class="material-symbols-outlined">home</span>
+                Home
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="pages/movement/movement.html">
+                <span class="material-symbols-outlined">Sync_Alt</span>
+                Movements
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="pages/inventory/inventory.html">
+                <span class="material-symbols-outlined">package_2</span>
+                Inventory
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="pages/supliers/supliers.html">
+                <span class="material-symbols-outlined">Local_Shipping</span>
+                Suppliers
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="pages/debtors/debtors.html">
+                <span class="material-symbols-outlined">Group</span>
+                Debtors
+              </a>
+            </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="pages/settings/settings.html">
+              <span class="material-symbols-outlined">settings</span>
+              Settings
+            </a>
+          </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="bussiness">
+        <div class="left">
+          <img class="bussiness__img" src="" alt="" />
+        </div>
+        <div class="right">
+          <h2 class="bussiness__name">Bookstore</h2>
+          <p class="bussiness__text">My bussiness</p>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="header">
+        <div class="header__left">
+          <h2 class="header__title">Home</h2>
+          <p id="header-subtitle">This is your business in October 2026</p>
+        </div>
+        <div class="header__right">
+          <div class="header__right__actual-date">
+            <button
+              id="previous-month"
+              class="date-nav__btn"
+              aria-label="Previous month"
+            >
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <div class="date-nav__current">
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span id="current-month" class="date-nav__label"
+                >October 2026</span
+              >
+            </div>
+            <button
+              id="next-month"
+              class="date-nav__btn"
+              aria-label="Next month"
+            >
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+          <button
+            id="register-new-movement"
+            class="header__right__new-movement"
+          >
+            <span class="material-symbols-outlined">add</span>
+            New movement
+          </button>
+        </div>
+      </header>
+      <div class="dashboard">
+        <section class="income-section kpi--card--style--default">
+          <div class="up">
+            <h2 class="kpi--card--title">Incomes</h2>
+            <span class="material-symbols-outlined">trending_up</span>
+          </div>
+          <div class="mid">
+            <h2 class="income-cash-resume" id="home-income">$ 0</h2>
+          </div>
+          <div class="down">
+            <span class="porcentage-card-resume" id="home-income-change">—</span>
+            <p class="previous-month" id="home-income-vs">vs. September</p>
+          </div>
+        </section>
+        <section class="expenses-kpi-section kpi--card--style--default">
+          <div class="up">
+            <h2 class="kpi--card--title">Expenses</h2>
+            <span class="material-symbols-outlined">trending_down</span>
+          </div>
+          <div class="mid">
+            <h2 class="expenses-cash-resume" id="home-expense">$ 0</h2>
+          </div>
+          <div class="down">
+            <span class="porcentage-card-resume" id="home-expense-change">—</span>
+            <p class="previous-month" id="home-expense-vs">vs. September</p>
+          </div>
+        </section>
+        <section class="balance-section kpi--card--style--default">
+          <div class="up">
+            <h2 class="kpi--card--title">Month balance</h2>
+            <span class="material-symbols-outlined"
+              >account_balance_wallet</span
+            >
+          </div>
+          <div class="mid">
+            <h2 class="income-cash-resume" id="home-balance">$ 0</h2>
+          </div>
+          <div class="down">
+            <span class="porcentage-card-resume" id="home-balance-change">—</span>
+            <p class="previous-month" id="home-balance-vs">vs. September</p>
+          </div>
+        </section>
+        <section class="pending-section kpi--card--style--default">
+          <div class="up">
+            <h2 class="kpi--card--title">Pending</h2>
+            <span class="material-symbols-outlined">schedule</span>
+          </div>
+          <div class="mid">
+            <div class="left">
+              <h4 class="to-charge">To charge</h4>
+              <p class="amount-to-charge" id="home-to-charge">$ 0</p>
+            </div>
+            <div class="right">
+              <h4 class="to-pay">To pay</h4>
+              <p class="amount-to-pay" id="home-to-pay">$ 0</p>
+            </div>
+          </div>
+        </section>
+        <!-- card: white box that contains all the graph -->
+        <section class="chart-card">
+          <!-- header: title to the left, leyend to the right -->
+          <header class="chart-card__header">
+            <!-- title and subtitle group -->
+            <div class="chart-card__titles">
+              <!-- main title -->
+              <h3 class="chart-card__title">Income and expenses</h3>
+              <!-- Tgrey text next to title -->
+              <span class="chart-card__subtitle">Last 6 months</span>
+            </div>
+            <!-- leyend: color list -->
+            <ul class="chart-legend">
+              <!-- first element: income -->
+              <li class="chart-legend__item">
+                <!-- green rectangle -->
+                <span
+                  class="chart-legend__dot chart-legend__dot--income"
+                ></span>
+                Income
+              </li>
+              <!-- second element: expenses -->
+              <li class="chart-legend__item">
+                <!-- red rectangle -->
+                <span
+                  class="chart-legend__dot chart-legend__dot--expense"
+                ></span>
+                Expenses
+              </li>
+            </ul>
+          </header>
+          <!-- body:left axis and bar zone -->
+          <div class="chart-card__body">
+            <!-- axis y: left numbers -->
+            <div class="chart-y" id="chart-y">
+            </div>
+
+            <!-- bars zone: back lines and bars -->
+            <div class="chart-plot">
+              <!-- LÍNEAS HORIZONTALES de fondo (una por cada número del eje Y) -->
+              <div class="chart-lines">
+                <div class="chart-line"></div>
+                <div class="chart-line"></div>
+                <div class="chart-line"></div>
+                <div class="chart-line"></div>
+                <div class="chart-line"></div>
+              </div>
+
+              <!-- GRUPOS: un grupo por cada mes -->
+              <div class="chart-groups" id="chart-groups">
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="panel expenses-section"
+          aria-labelledby="expenses-title"
+        >
+          <!-- CABECERA: título y mes -->
+          <header class="panel__header">
+            <div class="panel__titles">
+              <h3 class="panel__title" id="expenses-title">
+                Where the money goes
+              </h3>
+              <!-- JS cambia este texto cuando cambia el mes -->
+              <span class="panel__subtitle" id="expenses-month">October</span>
+            </div>
+          </header>
+
+          <!-- CUERPO: dona a la izquierda, leyenda a la derecha -->
+          <div class="panel__body expenses__body">
+            <!-- DONA: es un círculo con fondo de colores. JS cambia las variables --stop-1 a --stop-4 -->
+            <div
+              class="donut"
+              id="expenses-donut"
+              role="img"
+              aria-label="Donut chart of expenses by category"
+            >
+              <!-- Círculo blanco del centro. Tapa el medio y deja solo el anillo -->
+              <div class="donut__center">
+                <span class="donut__value" id="expenses-total">$ 0</span>
+                <span class="donut__label">Expenses</span>
+              </div>
+            </div>
+
+            <!-- LEYENDA: una fila por categoría. Máximo 5 categorías -->
+            <ul class="legend" id="expenses-legend">
+            </ul>
+          </div>
+        </section>
+
+        <!-- =====================================================
+     PANEL 2: ÚLTIMOS MOVIMIENTOS (tabla)
+     ===================================================== -->
+        <section
+          class="panel last-movements-section"
+          aria-labelledby="movements-title"
+        >
+          <!-- CABECERA: título a la izquierda, botón "Ver todos" a la derecha -->
+          <header class="panel__header">
+            <h3 class="panel__title" id="movements-title">
+              Latest movements
+            </h3>
+            <!-- Botón con flecha. Lleva a la página de movimientos -->
+            <button type="button" class="link-button" id="see-all-movements">
+              See all
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </header>
+
+          <!-- CUERPO: aquí vive el scroll interno de la tabla -->
+          <div class="panel__body">
+            <table class="movements-table" id="movements-table">
+              <!-- ENCABEZADO de la tabla. Se queda fijo al hacer scroll -->
+              <thead>
+                <tr>
+                  <th class="col-date">Date</th>
+                  <th class="col-description">Description</th>
+                  <th class="col-category">Category</th>
+                  <th class="col-amount">Amount</th>
+                </tr>
+              </thead>
+
+              <!--
+                CUERPO de la tabla. JS borra y vuelve a llenar este bloque.
+                Cada fila usa una clase de tipo:
+                  movement-row--income  -> ingreso (verde)
+                  movement-row--expense -> egreso (rojo)
+                Para cambiar el tipo, cambia solo esa clase.
+            -->
+              <tbody id="movements-body">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =====================================================
+     PANEL 3: PARA ATENDER (lista de pendientes)
+     ===================================================== -->
+        <section
+          class="panel pending-section-detailed"
+          aria-labelledby="attention-title"
+        >
+          <!-- CABECERA: título a la izquierda, contador a la derecha -->
+          <header class="panel__header">
+            <h3 class="panel__title" id="attention-title">Needs attention</h3>
+            <!-- Etiqueta amarilla con la cantidad. JS cambia el número -->
+            <span class="badge">
+              <span class="badge__dot"></span>
+              <span id="attention-count">0</span> pending
+            </span>
+          </header>
+
+          <!-- CUERPO: lista con scroll interno si falta espacio -->
+          <div class="panel__body">
+            <!--
+            Cada ítem usa una clase de color:
+              attention-item--warning -> amarillo (stock bajo)
+              attention-item--danger  -> rojo (cobros vencidos)
+              attention-item--info    -> azul (pagos próximos)
+              attention-item--success -> verde (tareas del día)
+            data-type dice qué tipo de aviso es.
+            data-action dice qué hace el botón de la derecha.
+        -->
+            <ul class="attention-list" id="attention-list">
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="negocio.js"></script>
+  <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyro</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="settings-style.css" />
+</head>
+<body>
+  <aside class="aside">
+    <div>
+      <div class="app-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3563f6" />
+              <stop offset="1" stop-color="#19b7a0" />
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="10" fill="url(#lg)" />
+          <path d="M9 10.5 15.2 24c.4.9 1.6.9 2 0L25 10.5" fill="none" stroke="#fff" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h1>Veyro</h1>
+      </div>
+      <h4 class="h4">menu</h4>
+      <nav class="aside__nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link active" href="../../index.html">
+              <span class="material-symbols-outlined">home</span>
+              Home
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../movement/movement.html">
+              <span class="material-symbols-outlined">Sync_Alt</span>
+              Movements
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../inventory/inventory.html">
+              <span class="material-symbols-outlined">package_2</span>
+              Inventory
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../supliers/supliers.html">
+              <span class="material-symbols-outlined">Local_Shipping</span>
+              Suppliers
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../debtors/debtors.html">
+              <span class="material-symbols-outlined">Group</span>
+              Debtors
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="#">
+              <span class="material-symbols-outlined">settings</span>
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="bussiness">
+      <div class="left">
+        <img class="bussiness__img" src="" alt="" />
+      </div>
+      <div class="right">
+        <h2 class="bussiness__name">Bookstore</h2>
+        <p class="bussiness__text">My business</p>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <header class="header">
+      <div class="header__left">
+        <h2 class="header__title">Settings</h2>
+        <p class="header__desc">Your business and your data</p>
+      </div>
+    </header>
+    <section class="settings-content">
+
+      <!-- ===== BUSINESS ===== -->
+      <article class="card">
+        <h3 class="card__title">Business</h3>
+        <p class="card__text">The name and the image appear in the side menu of every page.</p>
+        <div class="business-form">
+          <div class="business-image">
+            <img id="business-preview" class="business-image__preview" alt="Business image" hidden />
+            <div class="business-image__placeholder" id="business-placeholder">
+              <span class="material-symbols-outlined">storefront</span>
+            </div>
+            <div class="business-image__buttons">
+              <button type="button" class="modal-button" id="business-choose">Choose image</button>
+              <button type="button" class="modal-button" id="business-remove">Remove image</button>
+              <input type="file" id="business-file" accept="image/png,image/jpeg,image/webp" hidden />
+            </div>
+          </div>
+          <div class="field">
+            <label for="business-name">Business name</label>
+            <input type="text" id="business-name" maxlength="40" />
+          </div>
+        </div>
+        <p class="modal__error" id="business-error" role="alert" hidden></p>
+        <div class="card__actions">
+          <button type="button" class="modal-button modal-button--primary" id="business-save">Save</button>
+        </div>
+      </article>
+
+      <!-- ===== BACKUP ===== -->
+      <article class="card">
+        <h3 class="card__title">Backup</h3>
+        <p class="card__text">Save a copy of all your data in a file. You can restore that copy later, on this computer or on another one.</p>
+        <div class="card__actions">
+          <button type="button" class="modal-button" id="backup-btn">
+            <span class="material-symbols-outlined">download</span>
+            Back up data
+          </button>
+          <button type="button" class="modal-button" id="restore-btn">
+            <span class="material-symbols-outlined">upload</span>
+            Restore backup
+          </button>
+        </div>
+      </article>
+
+      <!-- ===== DELETE ALL ===== -->
+      <article class="card card--danger">
+        <h3 class="card__title">Delete all data</h3>
+        <p class="card__text">Deletes products, movements, suppliers, debtors and everything else you registered. The business name and image stay. This cannot be undone.</p>
+        <div class="card__actions">
+          <button type="button" class="modal-button modal-button--danger" id="delete-all-btn">Delete all data</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ===== MODAL: RESTORE ===== -->
+  <dialog class="modal" id="restore-dialog" aria-labelledby="restore-dialog-title">
+    <div class="modal__form">
+      <h3 class="modal__title" id="restore-dialog-title">Restore backup?</h3>
+      <p class="modal__text" id="restore-summary"></p>
+      <p class="modal__warning">This will replace ALL your current data with the data in the backup.</p>
+      <div class="modal__actions">
+        <button type="button" class="modal-button" id="restore-cancel">Cancel</button>
+        <button type="button" class="modal-button modal-button--danger" id="restore-accept">Restore</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== MODAL: DELETE ALL ===== -->
+  <dialog class="modal" id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <div class="modal__form">
+      <h3 class="modal__title" id="delete-dialog-title">Delete all data?</h3>
+      <p class="modal__text">This will permanently delete:</p>
+      <ul class="delete-list">
+        <li>All products and stock</li>
+        <li>All movements and their categories</li>
+        <li>All suppliers, purchases and payments</li>
+        <li>All debtors and collections</li>
+        <li>Every internal safety copy of your data</li>
+      </ul>
+      <p class="modal__text">Your business name and image stay. Backup files you saved are not deleted.</p>
+      <div class="field">
+        <label for="delete-confirm-input">Type <strong>DELETE</strong> to confirm</label>
+        <input type="text" id="delete-confirm-input" autocomplete="off" />
+      </div>
+      <p class="modal__error" id="delete-error" role="alert" hidden></p>
+      <div class="modal__actions modal__actions--split">
+        <button type="button" class="modal-button" id="delete-backup-btn">Back up first</button>
+        <div class="modal__buttons">
+          <button type="button" class="modal-button" id="delete-cancel">Cancel</button>
+          <button type="button" class="modal-button modal-button--danger" id="delete-accept" disabled>Delete everything</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== FLOATING NOTICE ===== -->
+  <p class="toast" id="toast" role="alert" hidden></p>
+
+  <script src="../../negocio.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

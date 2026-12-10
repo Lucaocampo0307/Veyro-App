@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veyro</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link rel="stylesheet" href="movement-specific-style.css" />
+    <link rel="stylesheet" href="movement-modals.css" />
+  </head>
+  <body>
+    <aside class="aside">
+      <div>
+        <div class="app-logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+          >
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3563f6" />
+                <stop offset="1" stop-color="#19b7a0" />
+              </linearGradient>
+            </defs>
+            <rect width="34" height="34" rx="10" fill="url(#lg)" />
+            <path
+              d="M9 10.5 15.2 24c.4.9 1.6.9 2 0L25 10.5"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1>Veyro</h1>
+        </div>
+        <h4 class="h4">menu</h4>
+        <nav class="aside__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a class="nav__link active" href="../../index.html">
+                <span class="material-symbols-outlined">home</span>
+                Home
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="#">
+                <span class="material-symbols-outlined">Sync_Alt</span>
+                Movements
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="../inventory/inventory.html">
+                <span class="material-symbols-outlined">package_2</span>
+                Inventory
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="../supliers/supliers.html">
+                <span class="material-symbols-outlined">Local_Shipping</span>
+                Suppliers
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link active" href="../debtors/debtors.html">
+                <span class="material-symbols-outlined">Group</span>
+                Debtors
+              </a>
+            </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../settings/settings.html">
+              <span class="material-symbols-outlined">settings</span>
+              Settings
+            </a>
+          </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="bussiness">
+        <div class="left">
+          <img class="bussiness__img" src="" alt="" />
+        </div>
+        <div class="right">
+          <h2 class="bussiness__name">Bookstore</h2>
+          <p class="bussiness__text">My bussiness</p>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="header">
+        <div class="header__left">
+          <h2 class="header__title">Movements</h2>
+          <p class="header__desc">Every cash flow in your bussiness</p>
+        </div>
+        <div class="header__right">
+          <div class="header__export">
+            <button class="header__export-button" id="export-btn">
+              <span class="material-symbols-outlined">download</span>
+              <p class="header__export-title">Export</p>
+            </button>
+          </div>
+          <button
+            id="register-new-movement"
+            class="header__right__new-movement">
+            <span class="material-symbols-outlined">add</span>
+            New movement
+          </button>
+        </div>
+      </header>
+      <section class="main-content">
+        <div class="resume">
+          <div class="resume__card">
+            <div class="resume__left">
+              <span class="material-symbols-outlined resume__income-logo"
+                >trending_up</span
+              >
+            </div>
+            <div class="resume__right">
+              <h6 class="resume__title" id="stat-income-title">Income</h6>
+              <p class="resume__amount" id="stat-income">$ 0</p>
+            </div>
+          </div>
+          <div class="resume__card">
+            <div class="resume__left">
+              <span class="material-symbols-outlined resume__expense-logo"
+                >trending_down</span
+              >
+            </div>
+            <div class="resume__right">
+              <h6 class="resume__title" id="stat-expense-title">Expense</h6>
+              <p class="resume__amount" id="stat-expense">$ 0</p>
+            </div>
+            </div>
+            <div class="resume__card">
+              <div class="resume__left">
+                <span class="material-symbols-outlined resume__balance-logo"
+                  >account_balance_wallet</span
+                >
+              </div>
+              <div class="resume__right">
+                <h6 class="resume__title" id="stat-balance-title">Balance</h6>
+                <p class="resume__amount resume__amount--blue" id="stat-balance">$ 0</p>
+              </div>
+            </div>
+        </div>
+        <div class="filters-bar" id="movement-filters">
+          <!-- Todos / Ingresos / Egresos -->
+          <div class="type-filter">
+            <input type="radio" name="movement-type" id="type-all" value="all" checked>
+            <label for="type-all">All</label>
+            <input type="radio" name="movement-type" id="type-income" value="income">
+            <label for="type-income">Income</label>
+            <input type="radio" name="movement-type" id="type-expense" value="expense">
+            <label for="type-expense">Expense</label>
+          </div> 
+          <!-- Buscador -->      
+          <div class="filters-bar__search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" name="search" id="filter-search" aria-label="Search by description" placeholder="Search by description...">
+          </div>
+          <!-- Categoría -->   
+          <div class="filters-bar__select">
+            <select name="category" id="filter-category" class="filters-bar__control">
+                <option value="all">Categories</option>
+              </select>
+              <button type="button" id="manage-categories-btn" class="filters-bar__manage" title="Manage categories" aria-label="Manage categories">
+                <span class="material-symbols-outlined">category</span>
+                Manage
+              </button>
+          </div>
+          <!-- Medio de pago -->    
+          <div class="filters-bar__select">
+            <select class="filters-bar__control" id="filter-payment-method" name="payment-method">
+              <option value="all">payment method</option>
+              <option value="cash">cash</option>
+              <option value="transfer">transfer</option>
+              <option value="card">card</option>
+            </select>
+          </div>  
+          <!-- Rango de fechas --> 
+          <div class="filters-bar__dates">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <input type="date" name="date-from" id="filter-date-from">
+            <span>-</span>
+            <input type="date" name="date-to" id="filter-date-to">
+          </div>     
+        </div>
+        <div class="specific-movements">
+          <table class="specific-movements__table">
+            <thead class="specific-movements__headers">
+              <tr class="specific-movements__row-header">
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Payment method</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody class="specific-movements__content" id="movements-body">
+            </tbody>
+          </table>
+        </div>
+        
+      </section>
+    </main>
+    <!-- ===== MODAL: NEW MOVEMENT ===== -->
+    <dialog class="modal" id="movement-dialog" aria-labelledby="movement-dialog-title">
+      <form class="modal__form" id="movement-form">
+        <h3 class="modal__title" id="movement-dialog-title">New movement</h3>
+        <p class="modal__text" id="movement-dialog-text">Register an income or an expense.</p>
+        <div class="type-toggle" role="radiogroup" aria-label="Movement type">
+          <input type="radio" name="new-movement-kind" id="new-kind-income" value="income" checked />
+          <label for="new-kind-income" class="type-toggle__income">Income</label>
+          <input type="radio" name="new-movement-kind" id="new-kind-expense" value="expense" />
+          <label for="new-kind-expense" class="type-toggle__expense">Expense</label>
+        </div>
+        <div class="modal__grid">
+          <div class="field">
+            <label for="movement-date">Date</label>
+            <input type="date" id="movement-date" required />
+          </div>
+          <div class="field">
+            <label for="movement-amount">Amount ($)</label>
+            <input type="number" id="movement-amount" min="0.01" step="0.01" placeholder="0,00" required />
+          </div>
+          <div class="field field--full">
+            <label for="movement-description">Description</label>
+            <input type="text" id="movement-description" maxlength="80" placeholder="Example: Day sale" required />
+          </div>
+          <div class="field">
+            <label for="movement-category">Category</label>
+            <select id="movement-category"></select>
+          </div>
+          <div class="field">
+            <label for="movement-payment">Payment method</label>
+            <select id="movement-payment" required>
+              <option value="" disabled selected>Select...</option>
+              <option value="cash">Cash</option>
+              <option value="transfer">Transfer</option>
+              <option value="card">Card</option>
+            </select>
+          </div>
+          <p class="field__hint field--full" id="movement-category-hint" hidden>
+            There are no categories yet. Create some with "Manage".
+          </p>
+        </div>
+        <p class="modal__error" id="movement-error" role="alert" hidden></p>
+        <div class="modal__actions">
+          <button type="button" class="modal-button" id="movement-cancel">Cancel</button>
+          <button type="submit" class="modal-button modal-button--primary" id="movement-save">Save movement</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== MODAL: MANAGE CATEGORIES ===== -->
+    <dialog class="modal" id="categories-dialog" aria-labelledby="categories-dialog-title">
+      <div class="modal__form">
+        <h3 class="modal__title" id="categories-dialog-title">Manage categories</h3>
+        <p class="modal__text">Edit a name and press Enter to rename it. Deleted categories leave their movements as "No category".</p>
+        <form class="category-add" id="category-form">
+          <input type="text" id="category-name" maxlength="40" placeholder="New category name" required />
+          <button type="submit" class="modal-button modal-button--primary">Add</button>
+        </form>
+        <p class="modal__error" id="category-error" role="alert" hidden></p>
+        <ul class="category-list" id="category-list"></ul>
+        <div class="modal__actions">
+          <button type="button" class="modal-button" id="categories-close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===== MODAL: CONFIRM ===== -->
+    <dialog class="modal modal--small" id="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog" class="modal__form">
+        <h3 class="modal__title" id="confirm-title">Are you sure?</h3>
+        <p class="modal__text" id="confirm-message"></p>
+        <div class="modal__actions">
+          <button value="no" class="modal-button">Cancel</button>
+          <button value="yes" class="modal-button modal-button--danger">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===== ROW MENU (three dots) ===== -->
+    <div class="row-menu" id="row-menu" hidden>
+      <button type="button" class="row-menu__item" id="row-menu-edit">
+        <span class="material-symbols-outlined">edit</span>
+        Edit movement
+      </button>
+      <button type="button" class="row-menu__item row-menu__item--danger" id="row-menu-delete">
+        <span class="material-symbols-outlined">delete</span>
+        Delete movement
+      </button>
+    </div>
+
+    <!-- ===== FLOATING NOTICE ===== -->
+    <p class="toast" id="toast" role="alert" hidden></p>
+
+    <script src="../../negocio.js"></script>
+  <script src="movement.js"></script>
+  </body>
+</html>

@@ -1,0 +1,736 @@
+@import url("style.css");
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    user-select: none;
+}
+
+body,
+html {
+    height: 100%;
+    background-color: color-mix(in srgb,
+            var(--color-border-strong) 100%,
+            #fff 50%);
+    overflow: hidden;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Container style */
+.header {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-height: 120px;
+    background-color: var(--color-text-inverse);
+    box-shadow: 0px 0px 4px 1px var(--color-overlay);
+}
+
+.header__left {
+    padding: 16px 24px;
+}
+
+.header__right {
+    /* background-color: red; */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 12px 28px;
+}
+
+.header__right>* {
+    margin: 8px;
+}
+
+/* -------------------------- EXPORT DATA -------------------------- */
+.header__export {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header__export-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    padding: 6px 12px;
+    font-weight: 600;
+    font-family: montserrat;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 2px 1px var(--color-overlay);
+    transition: all 0.2s;
+}
+
+.header__export span {
+    font-variation-settings: "wght" 400;
+}
+
+.header__export-button:hover {
+    background-color: color-mix(in srgb, var(--color-surface) 100%, #000 10%);
+}
+
+/* -------------------------- NEW MOVEMENT BTN -------------------------- */
+.header__right__new-movement {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+    font-weight: 500;
+    font-family: montserrat;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    /* gap: 12px; */
+    cursor: pointer;
+    box-shadow: inset 0px 0px 4px 1px var(--color-overlay);
+    transition: all 0.2s;
+}
+
+.header__right__new-movement>span[class="material-symbols-outlined"] {
+    color: var(--color-text-inverse);
+}
+
+.header__right__new-movement:hover {
+    background-color: var(--color-accent-hover);
+    box-shadow: none;
+    color: var(--color-text-inverse);
+}
+
+.main-content {
+    margin: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.resume {
+    display: flex;
+    flex: 0 0 auto;
+    /* background-color: red; */
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: space-between;
+    gap: 16px;
+}
+
+.resume__card {
+    display: flex;
+    /* background-color: green; */
+    flex: 1;
+    padding: 16px;
+    height: 6em;
+    align-items: center;
+    border: 2px solid var(--color-border-strong);
+    background-color: var(--color-background);
+    border-radius: 12px;
+}
+
+.resume__left {
+    /* background-color: blue; */
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: fit-content;
+}
+
+.resume__left span {
+    font-variation-settings:
+        "opsz" 48,
+        "whgt" 500;
+    font-size: 2em;
+    padding: 0;
+    margin: 0;
+}
+
+.resume__right {
+    display: flex;
+    flex-direction: column;
+    /* margin: 12px; */
+}
+
+.resume__title {
+    font-size: 1em;
+    color: var(--color-text-secondary);
+    /* margin-bottom: 12px; */
+}
+
+.resume__amount {
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+.resume__right>* {
+    margin-left: 8px;
+}
+
+.resume__left>span {
+    background-color: color-mix(in srgb, var(--color-income) 30%, #fff 100%);
+    color: var(--color-income);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.resume__left>.resume__expense-logo {
+    background-color: color-mix(in srgb, var(--color-expense) 30%, #fff 100%);
+    color: var(--color-expense);
+}
+
+.resume__left>.resume__balance-logo {
+    background-color: color-mix(in srgb, var(--color-balance) 30%, #fff 100%);
+    color: var(--color-balance);
+}
+
+.resume__amount--blue {
+    color: var(--color-balance);
+}
+
+.resume__left>.resume__warning-logo {
+    color: var(--color-warning);
+    background-color: color-mix(in srgb, var(--color-warning) 30%, #fff 100%);
+}
+
+/* -------------------------- FILTERS BAR -------------------------- */
+.filters-bar {
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 auto;
+    margin-top: 12px;
+}
+
+.filters-bar * {
+    display: flex;
+    border-radius: 8px;
+    margin: 0 4px;
+    flex: 1;
+}
+
+/* TYPE FILTER */
+.type-filter {
+    background-color: color-mix(in srgb,
+            var(--color-border) 20%,
+            var(--color-border-strong) 80%);
+    padding: 4px;
+    gap: 8px;
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.type-filter label {
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.4s;
+}
+
+input[type="radio"]:checked+label {
+    background-color: var(--color-background);
+    border-radius: 8px;
+    box-shadow: 0 0 4px 1px var(--color-primary);
+    color: var(--color-text);
+}
+
+.type-filter label:hover {
+    background-color: var(--color-background);
+    box-shadow: 0 0 4px 1px var(--color-primary);
+    cursor: pointer;
+}
+
+.type-filter input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* SEARCH FILTER */
+.filters-bar__search {
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    margin: 0 8px;
+    border-radius: 10px;
+    border: 2px solid var(--color-border-strong);
+}
+
+.filters-bar__search>input[type="text"] {
+    border: none;
+    font-family: montserrat;
+    font-weight: 600;
+}
+
+.filters-bar__search>input[type="text"]:focus {
+    outline: none;
+}
+
+.filters-bar__search>span {
+    margin-left: 4px;
+    width: 24px;
+    flex: 0;
+}
+
+.filters-bar__control {
+    font-family: montserrat;
+    font-weight: 600;
+    border: 2px solid var(--color-border-strong);
+    color: var(--color-text-secondary);
+}
+
+.filters-bar__control>option {
+    border: none;
+}
+
+/* ==========================================================
+   PART 1: WRAPPER (border, rounded corners and scroll)
+   ========================================================== */
+
+.inventory-table-wrapper {
+    flex: 1;
+    /* Takes all the free space of the parent */
+    min-height: 0;
+    /* Lets the box shrink. Needed for the scroll */
+    margin-top: 12px;
+    /* Space above the table */
+    overflow-y: auto;
+    /* The scroll lives HERE, not in the page */
+    border: 1px solid var(--color-border);
+    /* Light gray border */
+    border-radius: 16px;
+    /* Rounded corners */
+    background-color: var(--color-surface);
+    /* White background */
+}
+
+/* ==========================================================
+   PART 2: TABLE BASE
+   ========================================================== */
+
+.inventory-table {
+    width: 100%;
+    /* Uses the full width of the wrapper */
+    table-layout: fixed;
+    /* Respects the column widths below */
+    border-collapse: separate;
+    /* Needed so the sticky header keeps its border */
+    border-spacing: 0;
+    /* No gap between cells */
+}
+
+/* ----- HEADER CELLS ----- */
+.inventory-table th {
+    position: sticky;
+    /* Stays fixed while you scroll */
+    top: 0;
+    /* Sticks to the top of the wrapper */
+    z-index: 1;
+    /* Draws above the rows */
+    padding: 14px 16px;
+    /* Inner space */
+    border-bottom: 1px solid var(--color-border);
+    /* Gray line below the header */
+    background-color: var(--color-background);
+    /* Light background. Hides the rows behind it */
+    font-size: 12px;
+    /* Text size */
+    font-weight: 700;
+    /* Bold */
+    letter-spacing: 0.06em;
+    /* Space between letters */
+    text-align: left;
+    /* Aligns text to the left */
+    text-transform: uppercase;
+    /* Makes the text UPPERCASE */
+    color: var(--color-text-secondary);
+    /* Dark gray */
+}
+
+/* ----- BODY CELLS ----- */
+.inventory-table td {
+    padding: 11px 16px;
+    /* Inner space */
+    border-bottom: 1px solid var(--color-border);
+    /* Gray line below each row */
+    background-color: var(--color-surface);
+    /* White. Overrides your global "td" background */
+    font-size: 15px;
+    /* Text size */
+    text-transform: none;
+    /* Overrides your global "capitalize" rule */
+    vertical-align: middle;
+    /* Centers the content vertically */
+}
+
+.inventory-table tbody tr:last-child td {
+    border-bottom: none;
+    /* The last row has no line */
+}
+
+/* ----- COLUMN WIDTHS (the sum is 100%) ----- */
+.inventory-table .col-product {
+    width: 28%;
+}
+
+/* Product column */
+.inventory-table .col-category {
+    width: 13%;
+}
+
+/* Category column */
+.inventory-table .col-stock {
+    width: 22%;
+}
+
+/* Stock column */
+.inventory-table .col-cost {
+    width: 9%;
+    text-align: right;
+}
+
+/* Cost column, aligned right */
+.inventory-table .col-price {
+    width: 9%;
+    text-align: right;
+}
+
+/* Price column, aligned right */
+.inventory-table .col-status {
+    width: 12%;
+}
+
+/* Status column */
+.inventory-table .col-actions {
+    width: 7%;
+}
+
+/* Buttons column */
+
+/* ----- HIDDEN TEXT (only screen readers can read it) ----- */
+.visually-hidden {
+    position: absolute;
+    /* Takes it out of the layout */
+    width: 1px;
+    /* Almost zero size */
+    height: 1px;
+    /* Almost zero size */
+    overflow: hidden;
+    /* Hides anything that does not fit */
+    clip-path: inset(50%);
+    /* Cuts the box completely */
+    white-space: nowrap;
+    /* No line breaks */
+}
+
+/* ==========================================================
+   PART 3: PRODUCT CELL (avatar, name and code)
+   ========================================================== */
+
+.product {
+    display: flex;
+    /* Puts avatar and text in a row */
+    align-items: center;
+    /* Centers them vertically */
+    gap: 14px;
+    /* Space between avatar and text */
+}
+
+.product__avatar {
+    display: grid;
+    /* Lets us center the letter */
+    place-items: center;
+    /* Centers the letter in both directions */
+    flex-shrink: 0;
+    /* The square never shrinks */
+    width: 44px;
+    /* Square width */
+    height: 44px;
+    /* Square height */
+    border-radius: 10px;
+    /* Rounded corners */
+    font-size: 15px;
+    /* Letter size */
+    font-weight: 800;
+    /* Extra bold */
+}
+
+/* Avatar colors: choose one class per product */
+.product__avatar--blue {
+    background-color: var(--color-accent-soft);
+    /* Light blue background */
+    color: var(--color-accent);
+    /* Blue letter */
+}
+
+.product__avatar--teal {
+    background-color: var(--color-teal-soft);
+    /* Light teal background */
+    color: var(--color-text);
+    /* Dark letter */
+}
+
+.product__avatar--gray {
+    background-color: var(--color-surface-secondary);
+    /* Light gray background */
+    color: var(--color-text);
+    /* Dark letter */
+}
+
+.product__info {
+    min-width: 0;
+    /* Lets long names be cut instead of breaking the layout */
+}
+
+.product__name {
+    overflow: hidden;
+    /* Hides the text that does not fit */
+    font-size: 15px;
+    /* Name size */
+    font-weight: 700;
+    /* Bold */
+    text-overflow: ellipsis;
+    /* Shows "..." when the name is too long */
+    white-space: nowrap;
+    /* Keeps the name in one line */
+    color: var(--color-text);
+    /* Dark text */
+}
+
+.product__code {
+    margin-top: 2px;
+    /* Small space below the name */
+    font-size: 13px;
+    /* Code size */
+    letter-spacing: 0.04em;
+    /* Space between letters */
+    color: var(--color-text-muted);
+    /* Light gray */
+}
+
+/* ==========================================================
+   PART 4: TEXT CELLS (category, cost and price)
+   ========================================================== */
+
+.inventory-row__category {
+    color: var(--color-text-secondary);
+    /* Dark gray */
+}
+
+.inventory-row__cost,
+.inventory-row__price {
+    font-variant-numeric: tabular-nums;
+    /* Same width for every digit. Numbers line up */
+    text-align: right;
+    /* Aligns to the right */
+    white-space: nowrap;
+    /* Keeps the number in one line */
+}
+
+.inventory-row__cost {
+    color: var(--color-text);
+    /* Normal weight, dark text */
+}
+
+.inventory-row__price {
+    font-weight: 700;
+    /* The sale price is bold */
+    color: var(--color-text);
+    /* Dark text */
+}
+
+/* ==========================================================
+   PART 5: STOCK CELL (number, bar and minimum)
+   ========================================================== */
+
+.stock {
+    display: flex;
+    /* Puts number, bar and text in a row */
+    align-items: center;
+    /* Centers them vertically */
+    gap: 16px;
+    /* Space between the three parts */
+}
+
+.stock__amount {
+    min-width: 2ch;
+    /* Reserves space for 2 digits. Bars start at the same point */
+    font-weight: 700;
+    /* Bold */
+    color: var(--color-text);
+    /* Dark text */
+}
+
+/* ----- BAR TRACK (the empty gray bar) ----- */
+.stock-bar {
+    flex-shrink: 0;
+    /* The bar never shrinks */
+    width: 90px;
+    /* Bar width */
+    height: 8px;
+    /* Bar height */
+    overflow: hidden;
+    /* Cuts the fill at the rounded corners */
+    border-radius: 999px;
+    /* Fully rounded ends */
+    background-color: var(--color-surface-secondary);
+    /* Light gray track */
+}
+
+/* ----- BAR FILL (the colored part) ----- */
+.stock-bar__fill {
+    display: block;
+    /* Lets it have width and height */
+    width: var(--fill, 0%);
+    /* Width comes from the HTML (--fill) */
+    height: 100%;
+    /* Same height as the track */
+    border-radius: 999px;
+    /* Fully rounded ends */
+    background-color: var(--color-success);
+    /* Green by default */
+}
+
+.stock__min {
+    font-size: 13px;
+    /* Text size */
+    white-space: nowrap;
+    /* Keeps the text in one line */
+    color: var(--color-text-muted);
+    /* Light gray */
+}
+
+/* ----- BAR COLOR BY STATUS ----- */
+.inventory-row--low .stock-bar__fill {
+    background-color: var(--color-warning);
+    /* Yellow when stock is low */
+}
+
+.inventory-row--out .stock-bar__fill {
+    background-color: var(--color-danger);
+    /* Red when there is no stock */
+}
+
+/* ==========================================================
+   PART 6: STATUS CHIP ("Low stock", "Out of stock", "Normal")
+   ========================================================== */
+
+.status-chip {
+    display: inline-flex;
+    /* Puts the dot and the text in a row */
+    align-items: center;
+    /* Centers them vertically */
+    gap: 8px;
+    /* Space between dot and text */
+    padding: 4px 12px;
+    /* Inner space */
+    border-radius: 999px;
+    /* Pill shape */
+    font-size: 13px;
+    /* Text size */
+    font-weight: 700;
+    /* Bold */
+    white-space: nowrap;
+    /* Keeps the text in one line */
+    color: var(--color-text);
+    /* Dark text */
+}
+
+/* The dot. It is drawn before the text */
+.status-chip::before {
+    content: "";
+    /* Needed to show the dot */
+    width: 8px;
+    /* Dot width */
+    height: 8px;
+    /* Dot height */
+    border-radius: 50%;
+    /* Makes it round */
+    background-color: var(--status-color);
+    /* Color set by the row class below */
+}
+
+/* Colors by status. The row class decides everything */
+.inventory-row--low .status-chip {
+    --status-color: var(--color-warning);
+    /* Yellow dot */
+    background-color: var(--color-warning-soft);
+    /* Light yellow background */
+}
+
+.inventory-row--out .status-chip {
+    --status-color: var(--color-danger);
+    /* Red dot */
+    background-color: var(--color-danger-soft);
+    /* Light red background */
+}
+
+.inventory-row--ok .status-chip {
+    --status-color: var(--color-success);
+    /* Green dot */
+    background-color: var(--color-success-soft);
+    /* Light green background */
+}
+
+/* ==========================================================
+   PART 7: ACTION BUTTONS (edit and more)
+   ========================================================== */
+
+.inventory-row__actions {
+    display: flex;
+    /* Puts the buttons in a row */
+    justify-content: flex-end;
+    /* Pushes them to the right */
+    gap: 4px;
+    /* Space between buttons */
+}
+
+.icon-button {
+    display: inline-flex;
+    /* Lets us center the icon */
+    align-items: center;
+    /* Centers the icon vertically */
+    justify-content: center;
+    /* Centers the icon horizontally */
+    width: 32px;
+    /* Button width */
+    height: 32px;
+    /* Button height */
+    padding: 0;
+    /* Removes the default padding */
+    border: none;
+    /* Removes the default border */
+    border-radius: 8px;
+    /* Rounded corners */
+    background: transparent;
+    /* No background */
+    color: var(--color-text-secondary);
+    /* Dark gray icon */
+    cursor: pointer;
+    /* Shows the hand on hover */
+}
+
+.icon-button:hover {
+    background-color: var(--color-surface-hover);
+    /* Light gray background on hover */
+    color: var(--color-text);
+    /* Darker icon on hover */
+}
+
+.icon-button .material-symbols-outlined {
+    font-size: 20px;
+    /* Icon size */
+}

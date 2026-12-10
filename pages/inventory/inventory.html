@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veyro</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="inventory-style.css" />
+  <link rel="stylesheet" href="inventory-modals.css" />
+</head>
+
+<body>
+  <aside class="aside">
+    <div>
+      <div class="app-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3563f6" />
+              <stop offset="1" stop-color="#19b7a0" />
+            </linearGradient>
+          </defs>
+          <rect width="34" height="34" rx="10" fill="url(#lg)" />
+          <path d="M9 10.5 15.2 24c.4.9 1.6.9 2 0L25 10.5" fill="none" stroke="#fff" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h1>Veyro</h1>
+      </div>
+      <h4 class="h4">menu</h4>
+      <nav class="aside__nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link active" href="../../index.html">
+              <span class="material-symbols-outlined">home</span>
+              Home
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../movement/movement.html">
+              <span class="material-symbols-outlined">Sync_Alt</span>
+              Movements
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="#">
+              <span class="material-symbols-outlined">package_2</span>
+              Inventory
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../supliers/supliers.html">
+              <span class="material-symbols-outlined">Local_Shipping</span>
+              Suppliers
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../debtors/debtors.html">
+              <span class="material-symbols-outlined">Group</span>
+              Debtors
+            </a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link active" href="../settings/settings.html">
+              <span class="material-symbols-outlined">settings</span>
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="bussiness">
+      <div class="left">
+        <img class="bussiness__img" src="" alt="" />
+      </div>
+      <div class="right">
+        <h2 class="bussiness__name">Bookstore</h2>
+        <p class="bussiness__text">My bussiness</p>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <header class="header">
+      <div class="header__left">
+        <h2 class="header__title">Inventory</h2>
+        <p class="header__desc">Products and stock of your business</p>
+      </div>
+      <div class="header__right">
+        <div class="header__export">
+          <button class="header__export-button" id="adjust-stock-btn">
+            <span class="material-symbols-outlined">Tune</span>
+            <p class="header__export-title">Adjust stock</p>
+          </button>
+        </div>
+        <button id="register-new-product" class="header__right__new-movement">
+          <span class="material-symbols-outlined">add</span>
+          New product
+        </button>
+      </div>
+    </header>
+    <section class="main-content">
+      <div class="resume">
+        <div class="resume__card">
+          <div class="resume__left">
+            <span class="material-symbols-outlined resume__balance-logo">package_2</span>
+          </div>
+          <div class="resume__right">
+            <h6 class="resume__title">Products</h6>
+            <p class="resume__amount" id="stat-products">0</p>
+          </div>
+        </div>
+        <div class="resume__card">
+          <div class="resume__left">
+            <span class="material-symbols-outlined resume__balance-logo">account_balance_wallet</span>
+          </div>
+          <div class="resume__right">
+            <h6 class="resume__title">Stock value (cost)</h6>
+            <p class="resume__amount" id="stat-value">$ 0</p>
+          </div>
+        </div>
+        <div class="resume__card">
+          <div class="resume__left">
+            <span class="material-symbols-outlined resume__warning-logo">warning</span>
+          </div>
+          <div class="resume__right">
+            <h6 class="resume__title">Low Stock</h6>
+            <p class="resume__amount" id="stat-low">0</p>
+          </div>
+        </div>
+        <div class="resume__card">
+          <div class="resume__left">
+            <span class="material-symbols-outlined resume__expense-logo">Close</span>
+          </div>
+          <div class="resume__right">
+            <h6 class="resume__title">No Stock</h6>
+            <p class="resume__amount" id="stat-out">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="filters-bar" id="movement-filters">
+        <div class="filters-bar__search">
+          <span class="material-symbols-outlined">search</span>
+          <input type="text" name="search" id="filter-search" aria-label="Search by name or code"
+            placeholder="Search by name or code..." />
+        </div>
+        <div class="filters-bar__select">
+          <select name="category" id="filter-category" class="filters-bar__control">
+            <option value="all">Categories</option>
+          </select>
+          <button type="button" id="manage-categories-btn" class="filters-bar__manage">
+            <span class="material-symbols-outlined">category</span>
+            Manage categories
+          </button>
+        </div>
+        <div class="type-filter">
+          <input type="radio" name="product-stock" id="type-all" value="all" checked />
+          <label for="type-all">All</label>
+          <input type="radio" name="product-stock" id="type-ok" value="normal" />
+          <label for="type-ok">Normal</label>
+          <input type="radio" name="product-stock" id="type-low-stock" value="low-stock" />
+          <label for="type-low-stock">Low Stock</label>
+          <input type="radio" name="product-stock" id="type-no-stock" value="no-stock" />
+          <label for="type-no-stock">No Stock</label>
+        </div>
+      </div>
+      <!--
+    HOW TO USE THIS FILE
+    Paste this block inside your page's <main>, after the filters bar.
+    The parent of ".inventory-table-wrapper" must be a column flex container
+    with "min-height: 0". That is what makes the scroll work.
+    The "Material Symbols Outlined" font must be linked in your <head>.
+-->
+
+      <!-- =====================================================
+     WRAPPER
+     This box has the border, the rounded corners and the scroll.
+     The scroll lives here. The page itself never scrolls.
+     ===================================================== -->
+      <div class="inventory-table-wrapper" id="inventory-table-wrapper">
+        <table class="inventory-table" id="inventory-table">
+          <!-- HEADER ROW: stays fixed at the top while you scroll -->
+          <thead>
+            <tr>
+              <th class="col-product">Product</th>
+              <th class="col-category">Category</th>
+              <th class="col-stock">Current stock</th>
+              <th class="col-cost">Cost</th>
+              <th class="col-price">Price</th>
+              <th class="col-status">Status</th>
+              <!-- Empty header for the buttons. The hidden text helps screen readers -->
+              <th class="col-actions">
+                <span class="visually-hidden">Actions</span>
+              </th>
+            </tr>
+          </thead>
+
+          <!--
+            TABLE BODY: JavaScript will clear and refill this block.
+            Every row has ONE status class:
+              inventory-row--low -> low stock (yellow)
+              inventory-row--out -> no stock  (red)
+              inventory-row--ok  -> normal    (green)
+            To change a product's status, change only that class.
+            "data-id" is the product id. "data-status" repeats the status for JS filters.
+        -->
+          <tbody id="inventory-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <!-- ===== MODAL: NEW PRODUCT ===== -->
+  <dialog class="modal" id="product-dialog" aria-labelledby="product-dialog-title">
+    <form class="modal__form" id="product-form">
+      <h3 class="modal__title" id="product-dialog-title">New product</h3>
+      <p class="modal__text" id="product-dialog-text">The code is created automatically.</p>
+      <div class="modal__grid">
+        <div class="field field--full">
+          <label for="product-name">Name</label>
+          <input type="text" id="product-name" maxlength="60" placeholder="Example: Yerba mate 1 kg" required />
+        </div>
+        <div class="field field--full">
+          <label for="product-category">Category</label>
+          <select id="product-category"></select>
+          <p class="field__hint" id="product-category-hint" hidden>
+            There are no categories yet. Create some with "Manage categories".
+          </p>
+        </div>
+        <div class="field">
+          <label for="product-stock">Current stock</label>
+          <input type="number" id="product-stock" min="0" step="1" placeholder="0" required />
+        </div>
+        <div class="field">
+          <label for="product-min">Minimum stock</label>
+          <input type="number" id="product-min" min="0" step="1" placeholder="0" required />
+        </div>
+        <div class="field">
+          <label for="product-cost">Cost ($)</label>
+          <input type="number" id="product-cost" min="0" step="any" placeholder="0" required />
+        </div>
+        <div class="field">
+          <label for="product-price">Price ($)</label>
+          <input type="number" id="product-price" min="0" step="any" placeholder="0" required />
+        </div>
+      </div>
+      <p class="modal__error" id="product-error" role="alert" hidden></p>
+      <div class="modal__actions">
+        <button type="button" class="modal-button" id="product-cancel">Cancel</button>
+        <button type="submit" class="modal-button modal-button--primary" id="product-save">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== MODAL: MANAGE CATEGORIES ===== -->
+  <dialog class="modal" id="categories-dialog" aria-labelledby="categories-dialog-title">
+    <div class="modal__form">
+      <h3 class="modal__title" id="categories-dialog-title">Manage categories</h3>
+      <p class="modal__text">Edit a name and press Enter to rename it. Deleted categories leave their products as "No category".</p>
+      <form class="category-add" id="category-form">
+        <input type="text" id="category-name" maxlength="40" placeholder="New category name" required />
+        <button type="submit" class="modal-button modal-button--primary">Add</button>
+      </form>
+      <p class="modal__error" id="category-error" role="alert" hidden></p>
+      <ul class="category-list" id="category-list"></ul>
+      <div class="modal__actions">
+        <button type="button" class="modal-button" id="categories-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== MODAL: ADJUST STOCK ===== -->
+  <dialog class="modal modal--wide" id="adjust-dialog" aria-labelledby="adjust-dialog-title">
+    <form class="modal__form" id="adjust-form">
+      <h3 class="modal__title" id="adjust-dialog-title">Adjust stock</h3>
+      <p class="modal__text">Change the current stock of any product. Press Enter to move to the next one. Then press "Save all".</p>
+      <div class="adjust-scroll">
+        <table class="adjust-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Current stock</th>
+            </tr>
+          </thead>
+          <tbody id="adjust-body"></tbody>
+        </table>
+      </div>
+      <p class="modal__error" id="adjust-error" role="alert" hidden></p>
+      <div class="modal__actions modal__actions--split">
+        <span class="adjust-count" id="adjust-count">No changes</span>
+        <div class="modal__buttons">
+          <button type="button" class="modal-button" id="adjust-cancel">Cancel</button>
+          <button type="submit" class="modal-button modal-button--primary" id="adjust-save" disabled>Save all</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== MODAL: CONFIRM ===== -->
+  <dialog class="modal modal--small" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="modal__form">
+      <h3 class="modal__title" id="confirm-title">Are you sure?</h3>
+      <p class="modal__text" id="confirm-message"></p>
+      <div class="modal__actions">
+        <button value="no" class="modal-button">Cancel</button>
+        <button value="yes" class="modal-button modal-button--danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== ROW MENU (three dots) ===== -->
+  <div class="row-menu" id="row-menu" hidden>
+    <button type="button" class="row-menu__item" id="row-menu-delete">
+      <span class="material-symbols-outlined">delete</span>
+      Delete product
+    </button>
+  </div>
+
+  <!-- ===== FLOATING NOTICE ===== -->
+  <p class="toast" id="toast" role="alert" hidden></p>
+
+  <script src="../../negocio.js"></script>
+  <script src="inventory.js"></script>
+</body>
+
+</html>
